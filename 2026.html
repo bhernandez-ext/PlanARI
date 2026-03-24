@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Plan de Acción 2026 · ARI · Universidad El Bosque</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --he:#E8730A;--eu:#00786A;--ac:#6FA81E;--ro:#3A4120;
+  --bg:#F0F2F1;--wh:#FFFFFF;--tx:#111827;--mu:#6B7280;--lt:#9CA3AF;
+  --bo:#E5E7EB;--red:#B91C1C;--amber:#B45309;--green:#15803D;
+  --red-bg:#FEF2F2;--green-bg:#F0FDF4;--amber-bg:#FFFBEB;
+  --sh:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
+  --sh-md:0 4px 16px rgba(0,0,0,.12);
+  --r:9px;--ft:'Source Sans 3',system-ui,sans-serif;--fh:'Playfair Display',Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--ft);background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5}
+
+/* ── LOGIN ── */
+#loginWrap{position:fixed;inset:0;background:var(--ro);display:flex;align-items:center;
+  justify-content:center;z-index:999;padding:20px}
+.lbox{background:var(--wh);border-radius:16px;padding:40px 36px;width:100%;max-width:480px;
+  box-shadow:var(--sh-md)}
+.ltit{font-family:var(--fh);font-size:22px;color:var(--ro);margin-bottom:4px}
+.lsub{font-size:13px;color:var(--mu);margin-bottom:28px}
+.ucards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.ucard{border:2px solid var(--bo);border-radius:10px;padding:14px 16px;cursor:pointer;
+  transition:all .15s;user-select:none;text-align:center}
+.ucard:hover{border-color:var(--eu);background:#F0FDF4}
+.ucard.sel{border-color:var(--eu);background:#F0FDF4}
+.ucard.sel.brandon{border-color:var(--eu);background:#e6f4f2}
+.ucard.sel.juliana{border-color:var(--he);background:#fff7ed}
+.ucard.sel.fabiana{border-color:var(--ac);background:#f7fee7}
+.ucard.sel.raquel{border-color:var(--ro);background:#f5f5f0}
+.uavt{width:42px;height:42px;border-radius:50%;margin:0 auto 8px;display:flex;
+  align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff}
+.uavt.brandon{background:var(--eu)}.uavt.juliana{background:var(--he)}
+.uavt.fabiana{background:var(--ac)}.uavt.raquel{background:var(--ro)}
+.uname{font-weight:700;font-size:14px;margin-bottom:2px}
+.urole{font-size:11px;color:var(--mu)}
+.lpwd{margin-bottom:16px;display:none}
+.lpwd.on{display:block}
+.lpwd label{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;
+  letter-spacing:.5px;display:block;margin-bottom:5px}
+.lpwd input{width:100%;border:1.5px solid var(--bo);border-radius:7px;padding:9px 12px;
+  font-size:16px;font-family:var(--ft);outline:none;letter-spacing:4px}
+.lpwd input:focus{border-color:var(--eu)}
+.lerr{color:var(--red);font-size:12px;margin-top:4px;display:none}
+.lerr.on{display:block}
+.lbtn{width:100%;background:var(--eu);color:#fff;border:none;border-radius:7px;
+  padding:11px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--ft);
+  transition:background .15s}
+.lbtn:hover{background:#00665a}
+.lbtn:disabled{background:var(--lt);cursor:not-allowed}
+
+/* ── APP ── */
+#appWrap{display:none}
+.hdr{background:var(--ro);color:#fff;height:56px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:90}
+.hbrand{font-family:var(--fh);font-size:15px}.hsub{font-size:11px;opacity:.6;margin-top:1px}
+.hright{display:flex;align-items:center;gap:12px}
+.huser{font-size:12px;opacity:.8}
+.hstatus{font-size:11px;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,.15)}
+.hstatus.ok{background:rgba(107,228,167,.25)}
+.hstatus.err{background:rgba(239,68,68,.3)}
+.nav{background:var(--wh);border-bottom:1px solid var(--bo);
+  display:flex;padding:0 20px;position:sticky;top:56px;z-index:89;overflow-x:auto}
+.tab{padding:12px 15px;font-size:13px;font-weight:600;color:var(--mu);cursor:pointer;
+  border-bottom:3px solid transparent;transition:all .15s;white-space:nowrap;user-select:none}
+.tab:hover{color:var(--eu)}.tab.on{color:var(--eu);border-bottom-color:var(--eu)}
+.main{padding:20px 24px;max-width:1600px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+
+/* ── LOADING ── */
+.spin{width:40px;height:40px;border:3px solid var(--bo);border-top-color:var(--eu);
+  border-radius:50%;animation:spin .7s linear infinite;margin:60px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-msg{text-align:center;color:var(--mu);font-size:13px;margin-top:12px}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:24px;right:24px;background:var(--ro);color:#fff;
+  padding:10px 16px;border-radius:8px;font-size:13px;z-index:500;
+  transform:translateY(80px);opacity:0;transition:all .25s;pointer-events:none}
+#toast.on{transform:translateY(0);opacity:1}
+
+/* ── CARDS ── */
+.card{background:var(--wh);border-radius:var(--r);box-shadow:var(--sh);
+  padding:16px 18px;margin-bottom:14px}
+.ctit{font-size:13px;font-weight:700;color:var(--ro);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.sc{background:var(--wh);border-radius:var(--r);box-shadow:var(--sh);
+  padding:12px 14px;border-top:3px solid var(--bo)}
+.sc.c-ro{border-top-color:var(--ro)}.sc.c-g{border-top-color:var(--green)}
+.sc.c-eu{border-top-color:var(--eu)}.sc.c-he{border-top-color:var(--he)}
+.sc.c-am{border-top-color:var(--amber)}.sc.c-mu{border-top-color:var(--mu)}
+.slbl{font-size:10px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.sval{font-size:24px;font-weight:700;margin:2px 0;line-height:1}
+.ssub{font-size:11px;color:var(--mu)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:1100px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+
+/* ── FILTERS ── */
+.fbar{background:var(--wh);border-radius:var(--r);box-shadow:var(--sh);
+  padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.fg{display:flex;flex-direction:column;gap:2px}
+.fg label{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.fg select,.fg input{border:1.5px solid var(--bo);border-radius:6px;padding:5px 8px;
+  font-size:13px;font-family:var(--ft);color:var(--tx);background:var(--bg);outline:none}
+.fg select:focus,.fg input:focus{border-color:var(--eu);background:var(--wh)}
+.finfo{font-size:12px;color:var(--mu);align-self:center;margin-left:auto}
+
+/* ── BUTTONS ── */
+.btn{border:none;border-radius:6px;padding:6px 12px;font-size:13px;
+  font-family:var(--ft);font-weight:600;cursor:pointer;transition:all .15s;
+  display:inline-flex;align-items:center;gap:4px}
+.bp{background:var(--eu);color:#fff}.bp:hover{background:#00665a}
+.bs{background:var(--bg);color:var(--tx);border:1.5px solid var(--bo)}.bs:hover{background:var(--bo)}
+.bh{background:var(--he);color:#fff}.bh:hover{background:#cf660a}
+.br{background:var(--red);color:#fff}
+.sm{padding:3px 8px;font-size:12px}
+
+/* ── TABLE ── */
+.tw{overflow-x:auto;border-radius:var(--r);box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;background:var(--wh);font-size:13px}
+thead th{background:var(--ro);color:#fff;padding:8px 10px;text-align:left;
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--bo);transition:background .1s}
+tbody tr:hover{background:#f7faf9}
+tbody td{padding:7px 10px;vertical-align:middle}
+td.ctr{text-align:center}
+.ldiv{background:var(--bg);padding:4px 10px;font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.5px;color:var(--mu);border-bottom:1px solid var(--bo)}
+
+/* ── DOT / BADGE ── */
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.d-g{background:var(--green)}.d-a{background:var(--amber)}
+.d-r{background:var(--red)}.d-gray{background:#D1D5DB}
+.badge{display:inline-flex;align-items:center;padding:2px 7px;
+  border-radius:4px;font-size:11px;font-weight:700}
+.e-sin{background:#F3F4F6;color:#6B7280}.e-cur{background:#DBEAFE;color:#1E40AF}
+.e-com{background:#D1FAE5;color:#065F46}.e-atr{background:#FEE2E2;color:#991B1B}
+.e-blo{background:#EDE9FE;color:#5B21B6}
+.p-crit{background:var(--red);color:#fff}.p-alta{background:var(--he);color:#fff}
+.p-med{background:#FEF3C7;color:#92400E}.p-baja{background:#F0FDF4;color:#166534}
+
+/* ── PROGRESS ── */
+.prow{display:flex;align-items:center;gap:7px}
+.pbar{height:5px;background:var(--bo);border-radius:3px;overflow:hidden}
+.pfill{height:100%;border-radius:3px;transition:width .3s}
+.pf-g{background:var(--green)}.pf-a{background:var(--amber)}.pf-r{background:var(--red)}
+.pct{font-size:12px;font-weight:700;white-space:nowrap}
+.ameta{font-size:11px;color:var(--eu);font-weight:600;margin-top:2px}
+.aid{font-size:10px;color:var(--lt);font-weight:600;margin-top:1px}
+
+/* ── HITOS ── */
+.hp{width:6px;height:6px;border-radius:50%;background:var(--bo);flex-shrink:0;display:inline-block}
+.hp.ok{background:var(--eu)}.hc{font-size:10px;color:var(--mu);margin-left:3px}
+.hitem{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--bo)}
+.hitem:last-child{border-bottom:none}
+.hchk{width:15px;height:15px;accent-color:var(--eu);flex-shrink:0;margin-top:2px;cursor:pointer}
+.htxt{flex:1;font-size:13px;line-height:1.4}.htxt.dk{text-decoration:line-through;color:var(--mu)}
+.hdate{font-size:10px;color:var(--lt);margin-top:1px}
+.hdel{color:var(--lt);cursor:pointer;font-size:15px;flex-shrink:0;line-height:1}
+.hdel:hover{color:var(--red)}
+.hform{background:var(--green-bg);border:1.5px dashed var(--ac);border-radius:7px;
+  padding:10px 12px;margin-bottom:10px}
+.hfrow{display:grid;grid-template-columns:1fr 140px auto;gap:7px;align-items:end}
+.hfrow input{border:1.5px solid var(--bo);border-radius:6px;padding:5px 8px;
+  font-size:13px;font-family:var(--ft);background:var(--wh);outline:none;width:100%}
+.hfrow input:focus{border-color:var(--eu)}
+
+/* ── PROG HERO ── */
+.phero{background:var(--bg);border-radius:8px;padding:13px 15px;
+  margin-bottom:11px;border:2px solid var(--eu)}
+.phero .plbl{font-size:10px;font-weight:700;color:var(--eu);
+  text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.phrow{display:flex;align-items:center;gap:12px}
+.phin{border:1.5px solid var(--bo);border-radius:6px;padding:7px 10px;
+  font-size:22px;font-weight:700;color:var(--eu);background:var(--wh);
+  width:90px;text-align:center;font-family:var(--ft);outline:none}
+.phin:focus{border-color:var(--eu)}
+.phof{font-size:13px;color:var(--mu)}
+.phpct{font-size:26px;font-weight:700;margin-left:auto}
+
+/* ── FORM ── */
+.dsec{background:var(--bg);border-radius:7px;padding:10px 12px;margin-bottom:10px}
+.dlbl{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;
+  letter-spacing:.4px;margin-bottom:2px}
+.dval{font-size:13px;line-height:1.5}
+.fg2{margin-bottom:11px}
+.fl{display:block;font-size:10px;font-weight:700;color:var(--mu);
+  text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.fc{width:100%;border:1.5px solid var(--bo);border-radius:6px;padding:7px 10px;
+  font-size:13px;font-family:var(--ft);color:var(--tx);background:var(--bg);outline:none}
+.fc:focus{border-color:var(--eu);background:var(--wh)}
+textarea.fc{resize:vertical;min-height:62px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ── PRIORIDADES ── */
+.plist{display:flex;flex-direction:column;gap:5px}
+.pitem{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;
+  background:var(--bg);border-radius:6px;font-size:13px;transition:opacity .2s}
+.pitem.donep{opacity:.5;background:var(--green-bg)}
+.pitem.donep .ptxt{text-decoration:line-through;color:var(--mu)}
+.presp{font-weight:700;min-width:56px;font-size:11px;flex-shrink:0}
+.ptxt{flex:1;line-height:1.4}
+.panc{font-size:10px;color:var(--eu);background:#e6f4f2;padding:1px 5px;
+  border-radius:3px;white-space:nowrap;flex-shrink:0}
+.pdel{color:var(--lt);cursor:pointer;font-size:15px;flex-shrink:0;line-height:1}
+.pdel:hover{color:var(--red)}
+.pchk{width:15px;height:15px;accent-color:var(--eu);flex-shrink:0;margin-top:2px;cursor:pointer}
+
+/* ── PERSONAL VIEW ── */
+.pcard{background:var(--wh);border-radius:var(--r);box-shadow:var(--sh);
+  padding:16px 18px;border-top:4px solid var(--bo);margin-bottom:14px}
+.pcard.pb{border-top-color:var(--eu)}.pcard.pj{border-top-color:var(--he)}
+.pcard.pf{border-top-color:var(--ac)}.pcard.pr{border-top-color:var(--ro)}
+.pname{font-size:16px;font-weight:700;margin-bottom:4px}
+.pstats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pstat{font-size:12px;color:var(--mu)}
+.pstat strong{color:var(--tx);font-size:13px}
+
+/* ── CHARTS ── */
+.chc{position:relative;height:220px}
+.chc-sm{position:relative;height:180px}
+.chc-lg{position:relative;height:280px}
+
+/* ── CARGA TABLE ── */
+.ctab{width:100%;border-collapse:collapse;font-size:13px}
+.ctab th{padding:6px 10px;font-size:10px;font-weight:700;color:var(--mu);
+  text-transform:uppercase;text-align:center}
+.ctab td{padding:6px 10px;text-align:center;border-radius:4px}
+.cn{background:var(--bg);color:var(--mu)}.c1{background:#D1FAE5;color:#065F46;font-weight:700}
+.c2{background:#FEF3C7;color:#92400E;font-weight:700}.c3{background:#FEE2E2;color:#991B1B;font-weight:700}
+.c4{background:var(--red);color:#fff;font-weight:700}
+
+/* ── RESULT CARD ── */
+.rcard{background:var(--bg);border-radius:7px;padding:11px 13px;margin-bottom:9px;
+  border-left:3px solid var(--bo)}
+.rcard.rl1{border-left-color:var(--he)}.rcard.rl2{border-left-color:var(--eu)}
+.rcard.rl3{border-left-color:var(--ac)}.rcard.rl4{border-left-color:var(--ro)}
+.dirhdr{background:var(--ro);border-radius:var(--r);padding:18px 22px;color:#fff;margin-bottom:16px}
+.dirrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.dirst{background:rgba(255,255,255,.12);border-radius:7px;padding:8px 14px;text-align:center}
+.dirst .v{font-size:22px;font-weight:700}.dirst .l{font-size:11px;opacity:.8}
+.litem{padding:10px 12px;border-radius:var(--r);background:var(--bg);
+  border-left:3px solid var(--ac);margin-bottom:9px}
+.hist{padding:5px 0;border-bottom:1px solid var(--bo);font-size:12px;color:var(--mu)}
+.hist:last-child{border-bottom:none}
+.empty{text-align:center;padding:28px 20px;color:var(--mu);font-size:13px}
+
+/* ── MODAL ── */
+.movl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);
+  z-index:200;align-items:center;justify-content:center;padding:16px}
+.movl.on{display:flex}
+.modal{background:var(--wh);border-radius:var(--r);box-shadow:var(--sh-md);
+  width:100%;max-width:640px;max-height:92vh;overflow-y:auto;display:flex;flex-direction:column}
+.mhdr{padding:15px 18px 12px;border-bottom:1px solid var(--bo);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-shrink:0}
+.mtit{font-size:15px;font-weight:700;color:var(--ro);line-height:1.3}
+.msub{font-size:11px;color:var(--mu);margin-top:2px}
+.mx{font-size:20px;color:var(--mu);cursor:pointer;line-height:1;flex-shrink:0;
+  padding:2px 5px;border-radius:4px}.mx:hover{background:var(--red-bg);color:var(--red)}
+.mbdy{padding:15px 18px;overflow-y:auto;flex:1}
+.mftr{padding:12px 18px;border-top:1px solid var(--bo);display:flex;
+  justify-content:flex-end;gap:8px;flex-shrink:0;background:var(--bg);
+  border-radius:0 0 var(--r) var(--r)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bo);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGIN ═══ -->
+<div id="loginWrap">
+ <div class="lbox">
+  <div class="ltit">Plan de Acción 2026</div>
+  <div class="lsub">Relaciones Internacionales · Universidad El Bosque<br>
+    Selecciona tu perfil para continuar</div>
+  <div class="ucards">
+   <div class="ucard brandon" onclick="selUser('Brandon')" id="uc-Brandon">
+    <div class="uavt brandon">B</div>
+    <div class="uname">Brandon</div>
+    <div class="urole">Cooperación · Gestión</div>
+   </div>
+   <div class="ucard juliana" onclick="selUser('Juliana')" id="uc-Juliana">
+    <div class="uavt juliana">J</div>
+    <div class="uname">Juliana</div>
+    <div class="urole">Cooperación · Convenios</div>
+   </div>
+   <div class="ucard fabiana" onclick="selUser('Fabiana')" id="uc-Fabiana">
+    <div class="uavt fabiana">F</div>
+    <div class="uname">Fabiana</div>
+    <div class="urole">Movilidad</div>
+   </div>
+   <div class="ucard raquel" onclick="selUser('Raquel')" id="uc-Raquel">
+    <div class="uavt raquel">R</div>
+    <div class="uname">Raquel</div>
+    <div class="urole">Campus · Gestión</div>
+   </div>
+  </div>
+  <div class="lpwd" id="pwdBox">
+   <label id="pwdLbl">Contraseña</label>
+   <input type="password" id="pwdIn" placeholder="···" maxlength="20"
+     onkeydown="if(event.key==='Enter')doLogin()">
+   <div class="lerr" id="lerr">Contraseña incorrecta</div>
+  </div>
+  <button class="lbtn" id="lbtn" onclick="doLogin()" disabled>Ingresar</button>
+ </div>
+</div>
+
+<!-- ═══ APP ═══ -->
+<div id="appWrap">
+
+<header class="hdr">
+  <div>
+    <div class="hbrand">Plan de Acción 2026</div>
+    <div class="hsub">Relaciones Internacionales · UEB</div>
+  </div>
+  <div class="hright">
+    <span class="huser" id="huser"></span>
+    <span class="hstatus" id="hstatus">Conectando...</span>
+    <button class="btn bs sm" onclick="doExport()">Exportar</button>
+    <button class="btn bs sm" onclick="doLogout()">Salir</button>
+  </div>
+</header>
+
+<nav class="nav" id="mainNav">
+  <div class="tab on" id="nt-gral" onclick="goTab('gral')">Plan general</div>
+  <div class="tab" id="nt-personal" onclick="goTab('personal')" style="display:none"></div>
+  <div class="tab" id="nt-metricas" onclick="goTab('metricas')">Métricas</div>
+  <div class="tab" id="nt-estrategico" onclick="goTab('estrategico')">Estratégico</div>
+</nav>
+
+<div class="main">
+
+<!-- LOADING -->
+<div id="loadingView" class="view on">
+  <div class="spin"></div>
+  <p class="loading-msg">Cargando datos del equipo...</p>
+</div>
+
+<!-- PLAN GENERAL -->
+<div class="view" id="view-gral">
+  <div class="sg" id="sgGral"></div>
+  <div class="card">
+    <div class="ctit">
+      Prioridades de la semana — Equipo completo
+      <span id="wklbl" style="font-weight:400;color:var(--mu);font-size:13px"></span>
+      <button class="btn bp sm" style="margin-left:auto" onclick="openPM('')">+ Agregar</button>
+    </div>
+    <div id="prioCont-gral"></div>
+  </div>
+  <div class="fbar">
+    <div class="fg"><label>Línea</label>
+      <select id="gL" onchange="renderGral()">
+        <option value="">Todas</option>
+        <option>Cooperaci&#xF3;n y posicionamiento internacional</option>
+        <option>Movilidad internacional</option>
+        <option>Internacionalizaci&#xF3;n del campus</option>
+        <option>Gesti&#xF3;n de la internacionalizaci&#xF3;n</option>
+      </select></div>
+    <div class="fg"><label>Responsable</label>
+      <select id="gR" onchange="renderGral()">
+        <option value="">Todos</option>
+        <option>Brandon</option><option>Juliana</option><option>Fabiana</option><option>Raquel</option>
+      </select></div>
+    <div class="fg"><label>Trimestre</label>
+      <select id="gQ" onchange="renderGral()">
+        <option value="">Todos</option>
+        <option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option>
+      </select></div>
+    <div class="fg"><label>Estado</label>
+      <select id="gE" onchange="renderGral()">
+        <option value="">Todos</option>
+        <option>Sin iniciar</option><option>En curso</option>
+        <option>Completada</option><option>Atrasada</option><option>Bloqueada</option>
+      </select></div>
+    <div class="fg"><label>Prioridad</label>
+      <select id="gP" onchange="renderGral()">
+        <option value="">Todas</option>
+        <option>Cr&#xED;tica</option><option>Alta</option><option>Media</option><option>Baja</option>
+      </select></div>
+    <div class="fg"><label>Buscar</label>
+      <input id="gS" placeholder="Acción..." oninput="renderGral()" style="min-width:140px"></div>
+    <span class="finfo" id="ginfo"></span>
+    <button class="btn bs sm" onclick="clearF()">Limpiar</button>
+  </div>
+  <div class="tw"><table><thead><tr>
+    <th style="width:10px"></th><th>Acción</th>
+    <th>Resp.</th><th>Q</th><th>Meta / Progreso</th>
+    <th>Hitos</th><th>Estado</th><th>Prioridad</th><th style="width:70px"></th>
+  </tr></thead><tbody id="tbody-gral"></tbody></table></div>
+</div>
+
+<!-- VISTA PERSONAL -->
+<div class="view" id="view-personal">
+  <div id="pvCont"></div>
+</div>
+
+<!-- MÉTRICAS -->
+<div class="view" id="view-metricas">
+  <div class="sg" id="sgMet"></div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card"><div class="ctit">Avance por línea estratégica</div>
+      <div class="chc"><canvas id="chLinea"></canvas></div></div>
+    <div class="card"><div class="ctit">Distribución por estado</div>
+      <div class="chc"><canvas id="chEstado"></canvas></div></div>
+  </div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card"><div class="ctit">Avance por responsable</div>
+      <div class="chc"><canvas id="chResp"></canvas></div></div>
+    <div class="card"><div class="ctit">Acciones por trimestre y estado</div>
+      <div class="chc"><canvas id="chTrim"></canvas></div></div>
+  </div>
+  <div class="g3" style="margin-bottom:14px">
+    <div class="card"><div class="ctit">Velocidad del plan</div>
+      <div class="chc-sm"><canvas id="chVel"></canvas></div>
+      <p id="velMsg" style="font-size:12px;color:var(--mu);margin-top:6px;text-align:center"></p>
+    </div>
+    <div class="card"><div class="ctit">Por prioridad</div>
+      <div class="chc-sm"><canvas id="chPrio"></canvas></div></div>
+    <div class="card"><div class="ctit">Completadas vs total</div>
+      <div class="chc-sm"><canvas id="chComp"></canvas></div></div>
+  </div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card"><div class="ctit">Radar estratégico por línea</div>
+      <div class="chc"><canvas id="chRadar"></canvas></div></div>
+    <div class="card"><div class="ctit">Nivel de logro</div>
+      <div class="chc"><canvas id="chLogro"></canvas></div></div>
+  </div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card"><div class="ctit">Avance vs urgencia por acción
+      <span style="font-size:10px;font-weight:400;color:var(--mu)">x=días al vencimiento · y=% avance</span></div>
+      <div class="chc-lg"><canvas id="chScatter"></canvas></div></div>
+    <div class="card"><div class="ctit">Hitos por responsable</div>
+      <div class="chc-lg"><canvas id="chHitos"></canvas></div></div>
+  </div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card"><div class="ctit">Mapa de calor: responsable × línea</div>
+      <div id="chHeatmap" style="padding:6px 0"></div></div>
+    <div class="card"><div class="ctit">Acciones en riesgo por persona</div>
+      <div class="chc"><canvas id="chRiesgo"></canvas></div></div>
+  </div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card">
+      <div class="ctit">Carga activa por responsable y trimestre</div>
+      <table class="ctab" id="cargaTbl"></table>
+    </div>
+    <div class="card">
+      <div class="ctit">Hitos próximos
+        <select id="hFR" onchange="renderHits()" class="btn bs sm" style="font-weight:400;margin-left:auto">
+          <option value="">Todos</option>
+          <option>Brandon</option><option>Juliana</option><option>Fabiana</option><option>Raquel</option>
+        </select>
+        <select id="hFD" onchange="renderHits()" class="btn bs sm" style="font-weight:400">
+          <option value="14">14 días</option><option value="30" selected>30 días</option>
+          <option value="60">60 días</option><option value="999">Año completo</option>
+        </select>
+      </div>
+      <div id="hitCont"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <details>
+      <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ro);
+        list-style:none;display:flex;align-items:center;justify-content:space-between">
+        <span>Dependencias pendientes</span>
+        <span id="depCnt" style="font-size:12px;font-weight:400;color:var(--mu)"></span>
+      </summary>
+      <div id="depCont" style="margin-top:10px"></div>
+    </details>
+  </div>
+  <div class="card">
+    <div class="ctit">Sin actualizar (más de 14 días en curso)</div>
+    <div id="sinAct"></div>
+  </div>
+</div>
+
+<!-- ESTRATÉGICO -->
+<div class="view" id="view-estrategico">
+  <div class="dirhdr">
+    <div style="font-family:var(--fh);font-size:20px;margin-bottom:3px">Resumen Estratégico 2026</div>
+    <div style="opacity:.7;font-size:12px">Relaciones Internacionales · Universidad El Bosque</div>
+    <div class="dirrow" id="dirRow"></div>
+  </div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card"><div class="ctit">Velocidad del plan</div>
+      <div class="chc-sm"><canvas id="chVelDir"></canvas></div>
+      <p id="velMsgDir" style="font-size:12px;color:var(--mu);margin-top:6px;text-align:center"></p>
+    </div>
+    <div class="card"><div class="ctit">Progreso por línea</div>
+      <div class="chc-sm"><canvas id="chLineaDir"></canvas></div></div>
+  </div>
+  <div id="estLineas"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+    <div>
+      <div style="font-size:15px;font-weight:700;color:var(--ro)">Logros adicionales no planeados</div>
+      <div style="font-size:12px;color:var(--mu);margin-top:1px">Insumo para el informe anual al Claustro</div>
+    </div>
+    <button class="btn bh" onclick="openLM()">Registrar logro</button>
+  </div>
+  <div id="logroCont"></div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /appWrap -->
+<div id="toast"></div>
+
+<!-- ═══ MODAL EDITAR ═══ -->
+<div class="movl" id="editM">
+ <div class="modal">
+  <div class="mhdr">
+   <div><div class="mtit" id="emTit"></div><div class="msub" id="emSub"></div></div>
+   <span class="mx" onclick="cm('editM')">&#xD7;</span>
+  </div>
+  <div class="mbdy">
+   <div class="dsec" id="emCtx"></div>
+   <div id="emProg"></div>
+   <div class="fg2">
+    <label class="fl">Resultado observado — ¿qué está pasando realmente?</label>
+    <textarea id="emRO" class="fc" rows="2"
+      placeholder="Describe brevemente lo que está ocurriendo..."></textarea>
+   </div>
+   <div class="frow">
+    <div class="fg2"><label class="fl">Estado</label>
+     <select id="emEst" class="fc">
+      <option>Sin iniciar</option><option>En curso</option>
+      <option>Completada</option><option>Atrasada</option><option>Bloqueada</option>
+     </select></div>
+    <div class="fg2"><label class="fl">Nivel de logro</label>
+     <select id="emNL" class="fc">
+      <option value="sin_evidencia">Sin evidencia aún</option>
+      <option value="en_progreso">En progreso</option>
+      <option value="parcial">Parcialmente logrado</option>
+      <option value="logrado">Logrado</option>
+      <option value="superado">Superado</option>
+     </select></div>
+   </div>
+   <div style="display:grid;grid-template-columns:80px 1fr 1fr;gap:10px;margin-bottom:11px">
+    <div class="fg2"><label class="fl">Trimestre</label>
+     <select id="emQ" class="fc">
+      <option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option>
+     </select></div>
+    <div class="fg2"><label class="fl">Fecha inicio</label>
+     <input id="emFI" type="date" class="fc"></div>
+    <div class="fg2"><label class="fl">Fecha límite</label>
+     <input id="emFF" type="date" class="fc"></div>
+   </div>
+   <div class="frow">
+    <div class="fg2"><label class="fl">Obstáculo activo</label>
+     <input id="emObs" class="fc" placeholder="¿Qué está frenando el avance?"></div>
+    <div class="fg2"><label class="fl">¿Quién puede resolverlo?</label>
+     <input id="emQD" class="fc" placeholder="Persona, área o decisión"></div>
+   </div>
+   <details id="emHdet" style="margin-bottom:11px">
+    <summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--eu);
+      text-transform:uppercase;letter-spacing:.5px;list-style:none;
+      display:flex;align-items:center;gap:5px;padding:7px 0;border-top:1px solid var(--bo)">
+      <span>Hitos</span><span id="emHcnt" style="font-weight:400;color:var(--mu)"></span>
+      <span style="margin-left:auto;font-size:13px;color:var(--lt)">▼</span>
+    </summary>
+    <div style="margin-top:8px">
+     <div class="hform">
+      <div class="hfrow">
+       <input id="hTxt" placeholder="Descripción del hito...">
+       <input id="hFecha" type="date">
+       <button class="btn bp sm" onclick="addH()">Agregar</button>
+      </div>
+     </div>
+     <div id="emHlist"></div>
+    </div>
+   </details>
+   <div class="fg2">
+    <label class="fl">Nota de seguimiento (queda en el historial)</label>
+    <textarea id="emCom" class="fc" rows="2"
+      placeholder="Acciones tomadas, decisiones, próximos pasos..."></textarea>
+   </div>
+   <div class="fg2">
+    <label class="fl">Historial</label>
+    <div id="emHist" style="max-height:100px;overflow-y:auto;border:1px solid var(--bo);
+      border-radius:6px;padding:7px 10px;background:var(--bg)"></div>
+   </div>
+  </div>
+  <div class="mftr">
+   <button class="btn bs" onclick="cm('editM')">Cancelar</button>
+   <button class="btn bp" id="emSaveBtn" onclick="saveEdit()">Guardar</button>
+  </div>
+ </div>
+</div>
+
+<!-- ═══ MODAL PRIORIDADES ═══ -->
+<div class="movl" id="prioM">
+ <div class="modal" style="max-width:440px">
+  <div class="mhdr">
+   <div><div class="mtit">Prioridad semanal</div></div>
+   <span class="mx" onclick="cm('prioM')">&#xD7;</span>
+  </div>
+  <div class="mbdy">
+   <div class="fg2"><label class="fl">Responsable</label>
+    <select id="pmR" class="fc">
+     <option>Brandon</option><option>Juliana</option><option>Fabiana</option><option>Raquel</option>
+    </select></div>
+   <div class="fg2"><label class="fl">Prioridad</label>
+    <textarea id="pmT" class="fc" style="min-height:58px" placeholder="Describe la prioridad..."></textarea></div>
+   <div class="fg2"><label class="fl">Filtrar línea</label>
+    <select id="pmFl" class="fc" onchange="filtPA()">
+     <option value="">Todas las líneas</option>
+     <option>Cooperaci&#xF3;n y posicionamiento internacional</option>
+     <option>Movilidad internacional</option>
+     <option>Internacionalizaci&#xF3;n del campus</option>
+     <option>Gesti&#xF3;n de la internacionalizaci&#xF3;n</option>
+    </select></div>
+   <div class="fg2"><label class="fl">Vincular a acción (opcional)</label>
+    <select id="pmA" class="fc"><option value="">— Sin vincular —</option></select></div>
+  </div>
+  <div class="mftr">
+   <button class="btn bs" onclick="cm('prioM')">Cancelar</button>
+   <button class="btn bp" onclick="savePrio()">Agregar</button>
+  </div>
+ </div>
+</div>
+
+<!-- ═══ MODAL LOGRO ═══ -->
+<div class="movl" id="logroM">
+ <div class="modal" style="max-width:460px">
+  <div class="mhdr">
+   <div><div class="mtit">Registrar logro adicional</div></div>
+   <span class="mx" onclick="cm('logroM')">&#xD7;</span>
+  </div>
+  <div class="mbdy">
+   <div class="fg2"><label class="fl">Descripción del logro</label>
+    <textarea id="lgD" class="fc" rows="3"
+      placeholder="¿Qué ocurrió? Sé específico — va al informe anual."></textarea></div>
+   <div class="frow">
+    <div class="fg2"><label class="fl">Línea estratégica</label>
+     <select id="lgL" class="fc">
+      <option>Cooperaci&#xF3;n y posicionamiento internacional</option>
+      <option>Movilidad internacional</option>
+      <option>Internacionalizaci&#xF3;n del campus</option>
+      <option>Gesti&#xF3;n de la internacionalizaci&#xF3;n</option>
+     </select></div>
+    <div class="fg2"><label class="fl">Registrado por</label>
+     <select id="lgR" class="fc">
+      <option>Brandon</option><option>Juliana</option><option>Fabiana</option><option>Raquel</option>
+     </select></div>
+   </div>
+   <div class="fg2"><label class="fl">Impacto estratégico</label>
+    <input id="lgI" class="fc" placeholder="¿Por qué importa?"></div>
+  </div>
+  <div class="mftr">
+   <button class="btn bs" onclick="cm('logroM')">Cancelar</button>
+   <button class="btn bp" onclick="saveLogro()">Registrar</button>
+  </div>
+ </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  SUPABASE CONFIG
+// ══════════════════════════════════════════
+const SURL = 'https://trcndoruohfthwcsiidi.supabase.co';
+const SKEY = 'sb_publishable_7b5F_HIVP1iJvcoxL20GxA_zcwkfTwK';
+const { createClient } = supabase;
+const db = createClient(SURL, SKEY);
+
+// ══════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════
+const AB=[{"id":"L1-01","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Consolidar y apoyar la visibilidad y posicionamiento de la Universidad a nivel global a trav\u00e9s de identificaci\u00f3n de socios estrat\u00e9gicos, participaci\u00f3n en eventos internacionales y presencia activa en diferentes canales.","componente":"Identificaci\u00f3n de socios estrat\u00e9gicos","tipo":"Proyecto","accion":"Acompa\u00f1ar el proyecto de relacionamiento estrat\u00e9gico institucional","responsable":"Brandon","corresponsables":"Juliana","aliados":"HubiEX","q":"Q4","fechaInicio":"2026-02-01","fechaFin":"2026-12-01","frecuencia":"Anual","metaOrig":"1 tablero de relacionamiento activo","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"tableros","resultadoEsperado":"Mayor coordinaci\u00f3n interinstitucional y priorizaci\u00f3n de alianzas de alto valor para la UEB.","politica":"Plan de mejoramiento: proyecto de relacionamiento institucional","prioridad":"Media","hitos":[{"id":"L1-01-h1","texto":"Realizar seguimiento sobre los avances del proyecto de relacionamiento estrat\u00e9gico institucional","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L1-02","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Consolidar y apoyar la visibilidad y posicionamiento de la Universidad a nivel global a trav\u00e9s de identificaci\u00f3n de socios estrat\u00e9gicos, participaci\u00f3n en eventos internacionales y presencia activa en diferentes canales.","componente":"Identificaci\u00f3n de socios estrat\u00e9gicos","tipo":"Proyecto","accion":"Definici\u00f3n de lineamientos estrat\u00e9gicos para el relacionamiento con nuevos socios (IES Internacionales)","responsable":"Juliana","corresponsables":"Brandon","aliados":"Rector\u00eda\nVicerrector\u00eda acad\u00e9mica \nVicerrector\u00eda de investigaciones\nDirecci\u00f3n de Of.  de Desarrollo.\nHubiEX\nL\u00edderes de internacionalizaci\u00f3n\nDecanos","q":"Q1","fechaInicio":"2025-11-17","fechaFin":"2026-06-17","frecuencia":"Anual","metaOrig":"1 listado de potenciales nuevos socios identificados","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"listado de socios priorizados","resultadoEsperado":"Mejoramiento de la calidad y pertinencia de los convenios firmados, alineados con \u00e1reas prioritarias institucionales.","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Alta","hitos":[{"id":"L1-02-h1","texto":"Realizar el diagn\u00f3stico integral del estado actual del relacionamiento institucional, incluyendo la recolecci\u00f3n de infor","fechaMeta":""},{"id":"L1-02-h2","texto":"Elaborar el informe final de relacionamiento, integrando los hallazgos del diagn\u00f3stico, la caracterizaci\u00f3n de unidades a","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L1-03","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Consolidar y apoyar la visibilidad y posicionamiento de la Universidad a nivel global a trav\u00e9s de identificaci\u00f3n de socios estrat\u00e9gicos, participaci\u00f3n en eventos internacionales y presencia activa en diferentes canales.","componente":"Participaci\u00f3n en eventos internacionales","tipo":"Recurrente","accion":"Acompa\u00f1ar y recolectar informaci\u00f3n de participaci\u00f3n institucional en eventos y actividades internacionales","responsable":"Fabiana","corresponsables":"Brandon\nJuliana\nRaquel","aliados":"Vicerrector\u00eda Acad\u00e9mica\nVicerrector\u00eda de investigaciones\nDecanos","q":"Q4","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Permanente","metaOrig":"Ruta de acompa\u00f1amiento y registro de movilidades nacionales e internacionales para eventos, por parte de las unidades acad\u00e9micas.","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"ruta de registro implementada","resultadoEsperado":"Desincentivar el subregistro de movilidad institucional docente e investigativa","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Media","hitos":[{"id":"L1-03-h1","texto":"Realizar micro entrevistas a los docentes que vienen a realizar una estancia acad\u00e9mica o de investigaci\u00f3n a la Universid","fechaMeta":""},{"id":"L1-03-h2","texto":"Entrega de material POP a los aliados estrat\u00e9gicos.","fechaMeta":""},{"id":"L1-03-h3","texto":"Acompa\u00f1amiento por parte de los l\u00edderes de internacionalizaci\u00f3n, a los aliados internos y externos que vengan a la unive","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L1-04","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Consolidar y apoyar la visibilidad y posicionamiento de la Universidad a nivel global a trav\u00e9s de identificaci\u00f3n de socios estrat\u00e9gicos, participaci\u00f3n en eventos internacionales y presencia activa en diferentes canales.","componente":"Participaci\u00f3n en eventos internacionales","tipo":"Proyecto","accion":"Participar en conferencias/eventos nacionales e internacionales de Internacionalizaci\u00f3n de la Educaci\u00f3n Superior (NAFSA, EAIE, CCYK y RCI).","responsable":"Brandon","corresponsables":"Juliana","aliados":"Rector\u00eda\nVicerrector\u00eda de Investigaciones\nDirecci\u00f3n de Of. Desarrollo","q":"Q2","fechaInicio":"2026-04-01","fechaFin":"2026-10-31","frecuencia":"Anual","metaOrig":"6 evento anuales de internacionalizaci\u00f3n de la educaci\u00f3n superior con participaci\u00f3n de la UEB","tipoMedicion":"cuantitativa","metaNum":6,"metaUnidad":"eventos","resultadoEsperado":"Mejorar el reconocimiento y resultados de la UEB en redes internacionales de educaci\u00f3n superior y cooperaci\u00f3n acad\u00e9mica. Adem\u00e1s de afianzar el relacionamiento con aliados asistentes a estos escenarios.","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Media","hitos":[],"dependeDe":[],"notas":""},{"id":"L1-05","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Consolidar y apoyar la visibilidad y posicionamiento de la Universidad a nivel global a trav\u00e9s de identificaci\u00f3n de socios estrat\u00e9gicos, participaci\u00f3n en eventos internacionales y presencia activa en diferentes canales.","componente":"Presencia activa en diferentes canales","tipo":"Recurrente","accion":"Presencia en redes sociales","responsable":"Brandon","corresponsables":"Raquel\nJuliana\nFabiana","aliados":"Direcci\u00f3n de comunicaciones","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Permanente","metaOrig":"1 cuenta de internacionalizaci\u00f3n activa con engagement superior al 10%","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"cuenta activa con +10% engagement","resultadoEsperado":"Fortalecimiento de la comunidad digital y mejoramiento de los canales de comunicaci\u00f3n para los procesos de internacionalizaci\u00f3n institucional.","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Media","hitos":[],"dependeDe":[],"notas":""},{"id":"L1-06","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Consolidar y apoyar la visibilidad y posicionamiento de la Universidad a nivel global a trav\u00e9s de identificaci\u00f3n de socios estrat\u00e9gicos, participaci\u00f3n en eventos internacionales y presencia activa en diferentes canales.","componente":"Presencia activa en diferentes canales","tipo":"Recurrente","accion":"Actualizaci\u00f3n de micrositio de Relaciones Internacionales","responsable":"Raquel","corresponsables":"Brandon\nJuliana\nFabiana","aliados":"Direcci\u00f3n de comunicaciones","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-01-31","frecuencia":"Mensual","metaOrig":"1 micrositio de internacionalizaci\u00f3n actualizado, publicado y funcional con tr\u00e1fico reportado","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"micrositio actualizado","resultadoEsperado":"Fortalecimiento de la comunidad digital y mejoramiento de los canales de comunicaci\u00f3n para los procesos de internacionalizaci\u00f3n institucional.","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Media","hitos":[{"id":"L1-06-h1","texto":"Monitorear el micrositio de Internacionalizaci\u00f3n en la p\u00e1gina web.","fechaMeta":""},{"id":"L1-06-h2","texto":"Se\u00f1alar las novedades encontradas y reportarlas con equipo encargado del \u00e1rea de comunicaciones.","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L1-07","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Consolidar y apoyar la visibilidad y posicionamiento de la Universidad a nivel global a trav\u00e9s de identificaci\u00f3n de socios estrat\u00e9gicos, participaci\u00f3n en eventos internacionales y presencia activa en diferentes canales.","componente":"Presencia activa en diferentes canales","tipo":"Recurrente","accion":"Bolet\u00edn de internacionalizaci\u00f3n","responsable":"Raquel","corresponsables":"Brandon\nJuliana\nFabiana","aliados":"Direcci\u00f3n de comunicaciones","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Mensual","metaOrig":"10 boletines de internacionalizaci\u00f3n enviados con aumento progresivo de alcance","tipoMedicion":"cuantitativa","metaNum":10,"metaUnidad":"boletines enviados","resultadoEsperado":"Fortalecimiento de la comunidad digital y mejoramiento de los canales de comunicaci\u00f3n para los procesos de internacionalizaci\u00f3n institucional.","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Baja","hitos":[{"id":"L1-07-h1","texto":"Coordinar con el \u00e1rea de Comunicaciones la definici\u00f3n del calendario anual de publicaciones del Bolet\u00edn de Internacional","fechaMeta":""},{"id":"L1-07-h2","texto":"Producci\u00f3n y env\u00edo de boletines de Internacionalizaci\u00f3n","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L1-08","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Identificaci\u00f3n y firma de nuevos acuerdos estrat\u00e9gicos, desarrollo de proyectos o programas conjuntos con instittuciones educativas y organizaciones internacionales","componente":"Gesti\u00f3n de nuevas alianzas y oportunidades","tipo":"Recurrente","accion":"Nuevos convenios con universidades e instituciones priorizadas.","responsable":"Juliana","corresponsables":"Brandon","aliados":"Direcci\u00f3n de Of. Desarrollo\nL\u00edderes de internacionalizaci\u00f3n\nDecanos","q":"Q3","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Permanente","metaOrig":"10 Convenios espec\u00edficos gestionados con socios priorizados","tipoMedicion":"cuantitativa","metaNum":10,"metaUnidad":"convenios","resultadoEsperado":"Expansi\u00f3n de la red de cooperaci\u00f3n acad\u00e9mica y fortalecimiento del posicionamiento internacional de la UEB con visi\u00f3n estrat\u00e9gica.","politica":"N\u00famero de nuevas alianzas estrat\u00e9gicas con instituciones internacionales (anual) - Pol\u00edtica de Internacionalizaci\u00f3n","prioridad":"Media","hitos":[{"id":"L1-08-h1","texto":"Desarrollar acciones de relacionamiento estrat\u00e9gico con las instituciones priorizadas para identificar intereses comunes","fechaMeta":""},{"id":"L1-08-h2","texto":"Gestionar la formalizaci\u00f3n de convenios con instituciones priorizadas, asegurando que el proceso responda a las necesida","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L1-09","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Identificaci\u00f3n y firma de nuevos acuerdos estrat\u00e9gicos, desarrollo de proyectos o programas conjuntos con instittuciones educativas y organizaciones internacionales","componente":"Gesti\u00f3n de nuevas alianzas y oportunidades","tipo":"Proyecto","accion":"Desarrollar misiones de relacionamiento con socios potenciales priorizados","responsable":"Juliana","corresponsables":"Brandon","aliados":"Rector\u00eda\nVicerrector\u00eda acad\u00e9mica \nVicerrector\u00eda de investigaciones\nDirecci\u00f3n de Of.  de Desarrollo.\nHubiEX","q":"Q2","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Anual","metaOrig":"1 Misi\u00f3n institucional desarrollada para el relacionamiento con socios potenciales priorizados (financiada o no)","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"misiones","resultadoEsperado":"Nuevas oportunidades de movilidad, cooperaci\u00f3n, investigaci\u00f3n y proyectos internacionacionales a partir del relacionamiento directo con aliados priorizados.","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Media","hitos":[{"id":"L1-09-h1","texto":"Dise\u00f1ar la estrategia, los objetivos y la agenda de cada misi\u00f3n, en coherencia con las prioridades institucionales y aca","fechaMeta":""},{"id":"L1-09-h2","texto":"Realizar las misiones con los aliados priorizados para explorar oportunidades de cooperaci\u00f3n, presentar capacidades inst","fechaMeta":""},{"id":"L1-09-h3","texto":"Consolidar los resultados de cada misi\u00f3n, estructurar acuerdos preliminares y definir los pasos siguientes con cada alia","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L1-10","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Identificaci\u00f3n y firma de nuevos acuerdos estrat\u00e9gicos, desarrollo de proyectos o programas conjuntos con instittuciones educativas y organizaciones internacionales","componente":"Gesti\u00f3n de nuevas alianzas y oportunidades","tipo":"Proyecto","accion":"Formaci\u00f3n y acompa\u00f1amiento para la gesti\u00f3n de oportunidades de cooperaci\u00f3n, subvenciones y relacionamiento dirigido a l\u00edderes de internacionalizaci\u00f3n  y unidades acad\u00e9micas","responsable":"Juliana","corresponsables":"Brandon","aliados":"Rector\u00eda\nVicerrector\u00eda de investigaciones\nDirecci\u00f3n de Of.  de Desarrollo.\nHubiEX","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Anual","metaOrig":"1 Agenda de formaci\u00f3n para la gesti\u00f3n de oportunidades de cooperaci\u00f3n, subvenciones y relacionamiento dirigido a l\u00edderes de internacionalizaci\u00f3n y unidades acad\u00e9micas","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"agendas","resultadoEsperado":"Mejoramiento de la capacidad institucional para identificar y aprovechar fuentes internacionales de financiaci\u00f3n y cooperaci\u00f3n.","politica":"Plan de mejoramiento","prioridad":"Alta","hitos":[{"id":"L1-10-h1","texto":"Realizar el mapeo estrat\u00e9gico de los intereses y necesidades de formaci\u00f3n y cooperaci\u00f3n de las unidades acad\u00e9micas.","fechaMeta":""},{"id":"L1-10-h2","texto":"Identificar y contactar socios, expertos o instituciones que puedan aportar al fortalecimiento de capacidades de los l\u00edd","fechaMeta":""},{"id":"L1-10-h3","texto":"Dise\u00f1ar y organizar espacios de formaci\u00f3n y acompa\u00f1amiento alineados con los intereses institucionales.","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L1-11","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Identificaci\u00f3n y firma de nuevos acuerdos estrat\u00e9gicos, desarrollo de proyectos o programas conjuntos con instittuciones educativas y organizaciones internacionales","componente":"Gesti\u00f3n de nuevas alianzas y oportunidades","tipo":"Recurrente","accion":"Mapeo de oportunidades de cooperaci\u00f3n y subvenciones para el desarrollo de iniciativas o aprovechamiento acad\u00e9mico","responsable":"Juliana","corresponsables":"Brandon\nFabiana\nRaquel","aliados":"","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Quincenal","metaOrig":"1 Tablero de mapeo de oportunidades de cooperaci\u00f3n con acceso abierto a las Facultades","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"tableros","resultadoEsperado":"Acceso sistematizado y actualizado a convocatorias de cooperaci\u00f3n, promoviendo la participaci\u00f3n de todas las unidades acad\u00e9micas en el aprovechamiento de las mismas .","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Alta","hitos":[{"id":"L1-11-h1","texto":"Realizar la b\u00fasqueda sistem\u00e1tica de convocatorias nacionales e internacionales que puedan ser aprovechadas por la univer","fechaMeta":""},{"id":"L1-11-h2","texto":"Registrar y actualizar peri\u00f3dicamente las oportunidades identificadas en el tablero institucional para facilitar su cons","fechaMeta":""},{"id":"L1-11-h3","texto":"Difundir de forma clara y oportuna las oportunidades de cooperaci\u00f3n y subvenciones a las unidades acad\u00e9micas y l\u00edderes d","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L1-12","linea":"Cooperaci\u00f3n y posicionamiento internacional","estrategia":"Seguimiento, evaluaci\u00f3n y mejora de convenios activos para consolidar alianzas existentes","componente":"Seguimiento de convenios","tipo":"Recurrente","accion":"Implementar hoja de ruta de seguimiento a convenios activos, en negociaci\u00f3n e inactivos.","responsable":"Juliana","corresponsables":"","aliados":"Rector\u00eda","q":"Q4","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Permanente","metaOrig":"1 informe anual de convenios de cooperaci\u00f3n activos, en negociaci\u00f3n e inactivos.","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"informes","resultadoEsperado":"Mejora de la eficiencia, impacto y seguimiento de las alianzas internacionales vigentes.","politica":"N\u00famero de nuevas actividades derivadas de convenios ya vigentes (semestral) - Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Alta","hitos":[{"id":"L1-12-h1","texto":"Dise\u00f1ar un instrumento de seguimiento de convenios activos, en gesti\u00f3n e inactivos","fechaMeta":""},{"id":"L1-12-h2","texto":"Solicitar y recopilar de manera peri\u00f3dica los reportes semestrales de acciones y actividades ejecutadas bajo cada conven","fechaMeta":""},{"id":"L1-12-h3","texto":"Elaborar el informe anual consolidado de convenios activos a partir de la informaci\u00f3n recopilada.","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-01","linea":"Movilidad internacional","estrategia":"Establecer programas de intercambio simplificando procesos de solicitud, admisi\u00f3n y transferencia de cr\u00e9ditos","componente":"Ruta de movilidad estudiantil","tipo":"Proyecto","accion":"Dise\u00f1ar una plataforma de autogesti\u00f3n \npara la movilidad acad\u00e9mica y cient\u00edfica.","responsable":"Brandon","corresponsables":"Fabiana","aliados":"Rector\u00eda","q":"Q4","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Sin repetici\u00f3n","metaOrig":"Plataforma de autogesti\u00f3n creada","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"plataforma creada","resultadoEsperado":"Mejorar el seguimiento a usuarios y resultados de movilidad acad\u00e9mica y cient\u00edfica","politica":"Plan de desarrollo: Proyecto de relacionamiento estrat\u00e9gico","prioridad":"Baja","hitos":[{"id":"L2-01-h1","texto":"Obtener un sistema de registro y postulaci\u00f3n de movilidades, tipo Movixu (opcional).","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-02","linea":"Movilidad internacional","estrategia":"Establecer programas de intercambio simplificando procesos de solicitud, admisi\u00f3n y transferencia de cr\u00e9ditos","componente":"Ruta de movilidad estudiantil","tipo":"Proyecto","accion":"Redise\u00f1ar y publicar ruta simplificada para movilidad estudiantil saliente y entrante","responsable":"Fabiana","corresponsables":"Brandon","aliados":"Direcci\u00f3n de comunicaciones\nL\u00edderes de internacionalizaci\u00f3n\nDecanos","q":"Q1","fechaInicio":"2025-12-01","fechaFin":"2026-01-31","frecuencia":"Sin repetici\u00f3n","metaOrig":"1 gu\u00eda de movilidad actualizada, publicada y socializado - M\u00e1s maneras de enterarse","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"gu\u00edas","resultadoEsperado":"Procesos de movilidad m\u00e1s \u00e1giles, entendibles, accesibles y transparentes para estudiantes nacionales e internacionales.","politica":"N\u00famero de movilidades crecientes semestre a semestre - Pol\u00edtica de internacionalizaci\u00f3n y Plan de Mejoramiento CNA","prioridad":"Alta","hitos":[{"id":"L2-02-h1","texto":"Dise\u00f1ar un procedimiento de movilidad (interno), para estudiantes, docentes y administrativos.","fechaMeta":""},{"id":"L2-02-h2","texto":"Dise\u00f1ar una hoja de ruta de movilidad    (fact sheet) para el proceso de postulaci\u00f3n.","fechaMeta":""},{"id":"L2-02-h3","texto":"Dise\u00f1ar y difundir una multimedia que facilite la postulaci\u00f3n para estudiantes, docentes y administrativos que deseen ha","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-03","linea":"Movilidad internacional","estrategia":"Ofrecer apoyos con procedimientos claros y accesibles","componente":"Apoyos internas y externas","tipo":"Recurrente","accion":"Mapear y divulgar convocatorias externas e internas para movilidad en el semestre","responsable":"Fabiana","corresponsables":"Brandon","aliados":"Direcci\u00f3n de comunicaciones\nL\u00edderes de internacionalizaci\u00f3n\nDecanos","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Semestral","metaOrig":"2 convocatorias semestrales de movilidad publicadas","tipoMedicion":"cuantitativa","metaNum":2,"metaUnidad":"convocatorias","resultadoEsperado":"Incremento sostenido y medible de la movilidad acad\u00e9mica gracias a una oferta organizada y accesible de convocatorias, con mayor participaci\u00f3n de las unidades acad\u00e9micas.","politica":"N\u00famero de movilidades crecientes semestre a semestre - Pol\u00edtica de internacionalizaci\u00f3n y Plan de Mejoramiento CNA","prioridad":"Alta","hitos":[{"id":"L2-03-h1","texto":"Crear un formulario que permita al \u00c1rea de Relaciones Internacionales (ARI) obtener un directorio de movilidad con las i","fechaMeta":""},{"id":"L2-03-h2","texto":"Redise\u00f1ar la convocatoria de movilidad saliente.","fechaMeta":""},{"id":"L2-03-h3","texto":"Movilidad entrante: Crear una sesi\u00f3n informativa denominada \u201cConoce El Bosque\u201d, orientada a brindar asesor\u00eda a estudiant","fechaMeta":""},{"id":"L2-03-h4","texto":"Movilidad saliente: Promover, a trav\u00e9s de las redes sociales institucionales de la Universidad, las becas amplias dispon","fechaMeta":""},{"id":"L2-03-h5","texto":"Actualizar el sitio web del \u00c1rea de Relaciones Internacionales (ARI) con informaci\u00f3n de utilidad para la realizaci\u00f3n de ","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-04","linea":"Movilidad internacional","estrategia":"Ofrecer apoyos con procedimientos claros y accesibles","componente":"Apoyos internas y externas","tipo":"Proyecto","accion":"Mapear y divulgar convocatorias externas e internas para movilidad en el semestre","responsable":"Fabiana","corresponsables":"Brandon","aliados":"L\u00edderes de internacionalizaci\u00f3n\nDecanos","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Anual","metaOrig":"10% de aumento anual en las cifras de movilidad - Equilibrar","tipoMedicion":"cuantitativa","metaNum":10,"metaUnidad":"%","resultadoEsperado":"Incremento sostenido y medible de la movilidad acad\u00e9mica gracias a una oferta organizada y accesible de convocatorias, con mayor participaci\u00f3n de las unidades acad\u00e9micas.","politica":"N\u00famero de movilidades crecientes semestre a semestre - Pol\u00edtica de internacionalizaci\u00f3n y Plan de Mejoramiento CNA","prioridad":"Media","hitos":[{"id":"L2-04-h1","texto":"Crear un formulario que permita al \u00c1rea de Relaciones Internacionales (ARI) obtener un directorio de movilidad con las i","fechaMeta":""},{"id":"L2-04-h2","texto":"Redise\u00f1ar la convocatoria de movilidad saliente.","fechaMeta":""},{"id":"L2-04-h3","texto":"Movilidad entrante: Crear una sesi\u00f3n informativa denominada \u201cConoce El Bosque\u201d, orientada a brindar asesor\u00eda a estudiant","fechaMeta":""},{"id":"L2-04-h4","texto":"Movilidad saliente: Promover, a trav\u00e9s de las redes sociales institucionales de la Universidad, las becas amplias dispon","fechaMeta":""},{"id":"L2-04-h5","texto":"Actualizar el sitio web del \u00c1rea de Relaciones Internacionales (ARI) con informaci\u00f3n de utilidad para la realizaci\u00f3n de ","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-05","linea":"Movilidad internacional","estrategia":"Promover diversidad cultural e intercambio en el campus con eventos y actividades internacionales dirigidos a la comunidad acad\u00e9mica","componente":"Agenda de eventos interculturales","tipo":"Recurrente","accion":"Realizar una agenda de eventos interculturales con participaci\u00f3n de estudiantes y acad\u00e9micos internacionales","responsable":"Fabiana","corresponsables":"Brandon\nRaquel","aliados":"Direcci\u00f3n de comunicaciones","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Semestral","metaOrig":"2 evento realizados con participaci\u00f3n de estudiantes internacionales","tipoMedicion":"cuantitativa","metaNum":2,"metaUnidad":"eventos","resultadoEsperado":"Fomento del intercambio cultural y la integraci\u00f3n de la comunidad acad\u00e9mica en estrategias de internacionalizaci\u00f3n en casa.","politica":"N\u00famero de movilidades crecientes semestre a semestre - Pol\u00edtica de internacionalizaci\u00f3n y Plan de Mejoramiento CNA","prioridad":"Baja","hitos":[{"id":"L2-05-h1","texto":"Movilidad saliente: Contar con un stand de atenci\u00f3n durante la Semana Internacional, destinado a orientar a los estudian","fechaMeta":""},{"id":"L2-05-h2","texto":"Realizar una muestra gastron\u00f3mica y cultural con la participaci\u00f3n de los estudiantes de intercambio, en el marco de la S","fechaMeta":""},{"id":"L2-05-h3","texto":"Dise\u00f1ar una estrategia conjunta con los estudiantes del programa CreSer para que se desempe\u00f1en como promotores de movili","fechaMeta":""},{"id":"L2-05-h4","texto":"Participar en las inducciones de las facultades, mediante la presentaci\u00f3n de informaci\u00f3n sobre los programas de intercam","fechaMeta":""},{"id":"L2-05-h5","texto":"Realizar charlas informativas de bienvenida dirigidas a los estudiantes de movilidad entrante, con el fin de orientar so","fechaMeta":""},{"id":"L2-05-h6","texto":"Desarrollar una actividad de cierre acad\u00e9mico dirigida a los estudiantes de movilidad entrante y saliente, con el prop\u00f3s","fechaMeta":""},{"id":"L2-05-h7","texto":"Enviar una encuesta de satisfacci\u00f3n a los estudiantes que hayan realizado un intercambio acad\u00e9mico, con el fin de evalua","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-06","linea":"Movilidad internacional","estrategia":"Promover diversidad cultural e intercambio en el campus con eventos y actividades internacionales dirigidos a la comunidad acad\u00e9mica","componente":"Agenda de eventos interculturales","tipo":"Recurrente","accion":"Realizar una agenda de eventos interculturales con participaci\u00f3n de estudiantes y acad\u00e9micos internacionales","responsable":"Fabiana","corresponsables":"Brandon","aliados":"Coordinaci\u00f3n de Relaciones P\u00fablicas","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Semestral","metaOrig":"2 Jornadas anuales de inducci\u00f3n a estudiantes entrantes y salientes","tipoMedicion":"cuantitativa","metaNum":2,"metaUnidad":"jornadas","resultadoEsperado":"Mejora en la adaptaci\u00f3n de los participantes de movilidad y fortalecimiento del sentido de pertenencia institucional.","politica":"N\u00famero de movilidades crecientes semestre a semestre - Pol\u00edtica de internacionalizaci\u00f3n y Plan de Mejoramiento CNA","prioridad":"Alta","hitos":[{"id":"L2-06-h1","texto":"Movilidad saliente: Contar con un stand de atenci\u00f3n durante la Semana Internacional, destinado a orientar a los estudian","fechaMeta":""},{"id":"L2-06-h2","texto":"Realizar una muestra gastron\u00f3mica y cultural con la participaci\u00f3n de los estudiantes de intercambio, en el marco de la S","fechaMeta":""},{"id":"L2-06-h3","texto":"Dise\u00f1ar una estrategia conjunta con los estudiantes del programa CreSer para que se desempe\u00f1en como promotores de movili","fechaMeta":""},{"id":"L2-06-h4","texto":"Participar en las inducciones de las facultades, mediante la presentaci\u00f3n de informaci\u00f3n sobre los programas de intercam","fechaMeta":""},{"id":"L2-06-h5","texto":"Realizar charlas informativas de bienvenida dirigidas a los estudiantes de movilidad entrante, con el fin de orientar so","fechaMeta":""},{"id":"L2-06-h6","texto":"Desarrollar una actividad de cierre acad\u00e9mico dirigida a los estudiantes de movilidad entrante y saliente, con el prop\u00f3s","fechaMeta":""},{"id":"L2-06-h7","texto":"Enviar una encuesta de satisfacci\u00f3n a los estudiantes que hayan realizado un intercambio acad\u00e9mico, con el fin de evalua","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-07","linea":"Movilidad internacional","estrategia":"Promover diversidad cultural e intercambio en el campus con eventos y actividades internacionales dirigidos a la comunidad acad\u00e9mica","componente":"Agenda de eventos interculturales","tipo":"Recurrente","accion":"Realizar una agenda de eventos interculturales con participaci\u00f3n de estudiantes y acad\u00e9micos internacionales","responsable":"Fabiana","corresponsables":"Brandon","aliados":"Coordinaci\u00f3n de Relaciones P\u00fablicas","q":"Q2","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Semestral","metaOrig":"2 jornadas anuales de cierre de semestre con estudiantes entrantes","tipoMedicion":"cuantitativa","metaNum":2,"metaUnidad":"jornadas","resultadoEsperado":"Evaluaci\u00f3n continua de la experiencia de movilidad y generaci\u00f3n de aprendizajes institucionales para su mejora.","politica":"N\u00famero de movilidades crecientes semestre a semestre - Pol\u00edtica de internacionalizaci\u00f3n y Plan de Mejoramiento CNA","prioridad":"Baja","hitos":[{"id":"L2-07-h1","texto":"Movilidad saliente: Contar con un stand de atenci\u00f3n durante la Semana Internacional, destinado a orientar a los estudian","fechaMeta":""},{"id":"L2-07-h2","texto":"Realizar una muestra gastron\u00f3mica y cultural con la participaci\u00f3n de los estudiantes de intercambio, en el marco de la S","fechaMeta":""},{"id":"L2-07-h3","texto":"Dise\u00f1ar una estrategia conjunta con los estudiantes del programa CreSer para que se desempe\u00f1en como promotores de movili","fechaMeta":""},{"id":"L2-07-h4","texto":"Participar en las inducciones de las facultades, mediante la presentaci\u00f3n de informaci\u00f3n sobre los programas de intercam","fechaMeta":""},{"id":"L2-07-h5","texto":"Realizar charlas informativas de bienvenida dirigidas a los estudiantes de movilidad entrante, con el fin de orientar so","fechaMeta":""},{"id":"L2-07-h6","texto":"Desarrollar una actividad de cierre acad\u00e9mico dirigida a los estudiantes de movilidad entrante y saliente, con el prop\u00f3s","fechaMeta":""},{"id":"L2-07-h7","texto":"Enviar una encuesta de satisfacci\u00f3n a los estudiantes que hayan realizado un intercambio acad\u00e9mico, con el fin de evalua","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-08","linea":"Movilidad internacional","estrategia":"Brindar apoyo y asesoramiento personalizado a los estudiantes y acad\u00e9micos que participen en programas de movilidad e\nintercambio acad\u00e9mico, simplificando los tr\u00e1mites administrativos\nrelacionados con la visa, el alojamiento y otros aspectos log\u00edsticos","componente":"Socializaci\u00f3n de procesos de movilidad","tipo":"Recurrente","accion":"Participaci\u00f3n en actividades de inducci\u00f3n institucional e informaci\u00f3n para movilidad entrante y saliente","responsable":"Fabiana","corresponsables":"Brandon","aliados":"Decanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Semestral","metaOrig":"2 actividades de inducci\u00f3n institucional acompa\u00f1adas","tipoMedicion":"cuantitativa","metaNum":2,"metaUnidad":"actividades","resultadoEsperado":"Mayor reconocimiento a los procesos de movilidad en la comunidad universitaria.","politica":"N\u00famero de movilidades crecientes semestre a semestre - Pol\u00edtica de internacionalizaci\u00f3n y Plan de Mejoramiento CNA","prioridad":"Media","hitos":[{"id":"L2-08-h1","texto":"Crear un espacio informativo previo al inicio de clases, dirigido a estudiantes y padres de familia, con el objetivo de ","fechaMeta":""},{"id":"L2-08-h2","texto":"Ofrecer herramientas y pautas de desarrollo personal y psicol\u00f3gico que los estudiantes deber\u00e1n tener en cuenta durante s","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-09","linea":"Movilidad internacional","estrategia":"Brindar apoyo y asesoramiento personalizado a los estudiantes y acad\u00e9micos que participen en programas de movilidad e\nintercambio acad\u00e9mico, simplificando los tr\u00e1mites administrativos\nrelacionados con la visa, el alojamiento y otros aspectos log\u00edsticos","componente":"Canal de atenci\u00f3n","tipo":"Proyecto","accion":"Consolidar canales de atenci\u00f3n permanente para dudas de movilidad","responsable":"Fabiana","corresponsables":"Brandon","aliados":"Direcci\u00f3n de comunicaciones","q":"Q2","fechaInicio":"2026-03-01","fechaFin":"2026-06-01","frecuencia":"Sin repetici\u00f3n","metaOrig":"1 ruta de atenci\u00f3n multicanal desarrollada","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"ruta multicanal","resultadoEsperado":"Sistema de atenci\u00f3n integral que garantiza respuestas oportunas y mejora la experiencia del usuario en procesos de movilidad.","politica":"N\u00famero de movilidades crecientes semestre a semestre - Pol\u00edtica de internacionalizaci\u00f3n y Plan de Mejoramiento CNA","prioridad":"Alta","hitos":[{"id":"L2-09-h1","texto":"Crear turnos de atenci\u00f3n para los estudiantes en modalidad virtual y presencial, y difundir a trav\u00e9s del bolet\u00edn institu","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-10","linea":"Movilidad internacional","estrategia":"Generar estrategia de misiones acad\u00e9micas entrantes y salientes para estudiantes, docentes y administrativos","componente":"Dise\u00f1o de estrategia","tipo":"Recurrente","accion":"Dise\u00f1ar estrategia institucional piloto de reporte de misiones acad\u00e9micas y de investigaci\u00f3n","responsable":"Fabiana","corresponsables":"Brandon\nRaquel\nJuliana","aliados":"Vicerrector\u00eda acad\u00e9mica\nDecanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q2","fechaInicio":"2026-03-01","fechaFin":"2026-06-01","frecuencia":"Semestral","metaOrig":"1 Reporte anual de misiones acad\u00e9micas construido","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"reportes","resultadoEsperado":"Institucionalizaci\u00f3n del registro y evaluaci\u00f3n de misiones acad\u00e9micas para fortalecer la planeaci\u00f3n, el seguimiento e impacto de este tipo de internacionalizaci\u00f3n acad\u00e9mica.","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Media","hitos":[{"id":"L2-10-h1","texto":"Agendar trimestralmente un comit\u00e9 de de movilidad. Para presentar el procedimiento de reporte de misiones acad\u00e9micas con","fechaMeta":""},{"id":"L2-10-h2","texto":"Difundir a las facultades la convocatoria de subvenciones de ICETEX.","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-11","linea":"Movilidad internacional","estrategia":"Generar estrategia de misiones acad\u00e9micas entrantes y salientes para estudiantes, docentes y administrativos","componente":"Implementaci\u00f3n de misiones","tipo":"Recurrente","accion":"Acompa\u00f1ar el proceso de misiones acad\u00e9micas nacionales o internacionales entrantes y salientes","responsable":"Fabiana","corresponsables":"Brandon\nRaquel\nJuliana","aliados":"Vicerrector\u00eda acad\u00e9mica\nDecanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q2","fechaInicio":"2026-03-01","fechaFin":"2026-06-01","frecuencia":"Semestral","metaOrig":"100% de misiones acad\u00e9micas acompa\u00f1adas.","tipoMedicion":"cuantitativa","metaNum":100,"metaUnidad":"%","resultadoEsperado":"Institucionalizaci\u00f3n del registro y evaluaci\u00f3n de misiones acad\u00e9micas para fortalecer la planeaci\u00f3n, el seguimiento e impacto de este tipo de internacionalizaci\u00f3n acad\u00e9mica.","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Media","hitos":[{"id":"L2-11-h1","texto":"Articular a los l\u00edderes internacionales con los socioes internacionales, con el fin de promoverbuenas pr\u00e1cticas en el de","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L2-12","linea":"Movilidad internacional","estrategia":"Generar estrategia de misiones acad\u00e9micas entrantes y salientes para estudiantes, docentes y administrativos","componente":"Recepci\u00f3n y organizaci\u00f3n de visitas internacionales y nacionales","tipo":"Proyecto","accion":"Coordinar visitas nacionales/ internacionales entrantes y salientes con agenda acad\u00e9mica y reportes","responsable":"Juliana","corresponsables":"Brandon\nRaquel\nJuliana","aliados":"Vicerrector\u00eda acad\u00e9mica\nDecanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Anual","metaOrig":"1 Reporte semestral de visitas nacionales/internacionales recibida/realizada con balance y evaluaci\u00f3n documentado (Semestral).","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"reportes","resultadoEsperado":"Fortalecimiento del posicionamiento institucional mediante la gesti\u00f3n planificada de la recepci\u00f3n de visitas institucionales para cooperaci\u00f3n acad\u00e9mica.","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Alta","hitos":[{"id":"L2-12-h1","texto":"Dise\u00f1ar la agenda y brief, y coordinar la preparaci\u00f3n estrat\u00e9gica y log\u00edstica de las visitas.","fechaMeta":""},{"id":"L2-12-h2","texto":"Registrar las actividades, acuerdos y compromisos generados durante la visita en el Excel correspondiente.","fechaMeta":""},{"id":"L2-12-h3","texto":"Dar seguimiento a los compromisos y acuerdos generados en las visitas para asegurar su cumplimiento y continuidad.","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L3-01","linea":"Internacionalizaci\u00f3n del campus","estrategia":"Dise\u00f1ar e implementar en conjunto con la Vicerrector\u00eda Acad\u00e9mica\ny las unidades acad\u00e9micas actividades inclusivas que promuevan el\nintercambio cultural y la colaboraci\u00f3n entre estudiantes de distintos\nor\u00edgenes, como proyectos de investigaci\u00f3n interdisciplinarios, debates\ninternacionales y foros de discusi\u00f3n","componente":"Internacionalizaci\u00f3n del campus","tipo":"Recurrente","accion":"Organizar las Semanas internacionales con el apoyo de Embajadas y socios aliados","responsable":"Raquel","corresponsables":"Brandon\nJuliana\nFabiana","aliados":"Decanos\nL\u00edderes de internacionalizaci\u00f3n\nOficina de Desarrollo\nRector\u00eda\nComunicaciones\nVicerrector\u00edas","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Semestral","metaOrig":"1 Edici\u00f3n semestral de la semana internacional desarrollada con resultados de internacionalizaci\u00f3n del campus","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"ediciones","resultadoEsperado":"Fortalecimiento de la internacionalizaci\u00f3n del campus, a trav\u00e9s de actividades y experiencias de inmersi\u00f3n culturales y acad\u00e9micas dirigidas a toda la comunidad universitaria.","politica":"Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Alta","hitos":[{"id":"L3-01-h1","texto":"Elaboraci\u00f3n de Informe semestral de Semana Internacional con resultados e impactos","fechaMeta":""},{"id":"L3-01-h2","texto":"Gesti\u00f3n de Comunicaciones (parrilla de Semana Internacional)","fechaMeta":""},{"id":"L3-01-h3","texto":"Cubrimiento de Comunicaciones a las diferentes necesidades  (piezas para difusi\u00f3n por facultades, preparaci\u00f3n de materia","fechaMeta":""},{"id":"L3-01-h4","texto":"Reserva de asistencia del equipo de Comunicaciones con registro de fotograf\u00eda y video durante la Semana Comunicaciones e","fechaMeta":""},{"id":"L3-01-h5","texto":"Gesti\u00f3n de actividades acad\u00e9micas de la Semana con l\u00edderes de internacionalizaci\u00f3n","fechaMeta":""},{"id":"L3-01-h6","texto":"Relacionamiento con la Embajada de turno","fechaMeta":""},{"id":"L3-01-h7","texto":"Solicitar a la Embajada la elecci\u00f3n del enlace del himno y de la m\u00fasica alusiva al pa\u00eds de ka Semana Internacional","fechaMeta":""},{"id":"L3-01-h8","texto":"Emisi\u00f3n de invitaciones para autoridades universitarias (Rector, Vicerrectores, Decanos, Directora de Biblioteca)","fechaMeta":""},{"id":"L3-01-h9","texto":"Emisi\u00f3n de cartas de invitaci\u00f3n para panelistas externos","fechaMeta":""},{"id":"L3-01-h10","texto":"Crear un brief con las biograf\u00edas en las que se incluya fotograf\u00eda de los panelistas/ conferencistas","fechaMeta":""},{"id":"L3-01-h11","texto":"Gesti\u00f3n log\u00edstica del desarrollo de la Semana Internacional","fechaMeta":""},{"id":"L3-01-h12","texto":"Gesti\u00f3n de cotizaciones y  compras (C\u00f3ctel de bienvenida, botellas de agua, carpas, cinta para biblioteca, stickers, vin","fechaMeta":""},{"id":"L3-01-h13","texto":"Gesti\u00f3n de protocolo de instalaci\u00f3n de la Semana","fechaMeta":""},{"id":"L3-01-h14","texto":"Emisi\u00f3n de constancias de participaci\u00f3n en la Semana Internacional (profesores, l\u00edderes de internacionalizaci\u00f3n, estudia","fechaMeta":""},{"id":"L3-01-h15","texto":"Confirmaci\u00f3n de agenda con moderadores (n\u00famero de conferencistas, tiempos para exposici\u00f3n y bloque de preguntas del p\u00fabl","fechaMeta":""},{"id":"L3-01-h16","texto":"Asistencia de grupo de estudiantes de CreSer a las diferentes actividades de la Semana","fechaMeta":""},{"id":"L3-01-h17","texto":"Emisi\u00f3n de cartas formales de agradecimiento (Embajada, panelistas, profesores, centros aliados)","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L3-02","linea":"Internacionalizaci\u00f3n del campus","estrategia":"Revisar y actualizar en conjunto con la Vicerrector\u00eda Acad\u00e9mica y las\nunidades acad\u00e9micas el plan de estudios para integrar perspectivas\nglobales y contenidos relevantes de diferentes culturas y contextos\ninternacionales en todas las \u00e1reas de estudio.","componente":"Competencias globales","tipo":"Proyecto","accion":"Acompa\u00f1ar a unidades acad\u00e9micas en la integraci\u00f3n de las competencias globales en los curr\u00edculos","responsable":"Raquel","corresponsables":"Brandon","aliados":"Vicerrector\u00eda acad\u00e9mica\nDecanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q2","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Anual","metaOrig":"1 proceso piloto de acompa\u00f1amiento a programas con ajustes curriculares implementados que incluyen competencias globales","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"procesos","resultadoEsperado":"Avance en la internacionalizaci\u00f3n del curr\u00edculo mediante la incorporaci\u00f3n de perspectivas globales y habilidades interculturales en los programas y actividades acad\u00e9micas.","politica":"PDI: Proyecto - Comptencias globales para el \u00e9xito acad\u00e9mico","prioridad":"Media","hitos":[{"id":"L3-02-h1","texto":"Dise\u00f1ar un plan piloto con el apoyo y gu\u00eda de la Facultad de Ciencias Econ\u00f3micas y Administrativas para explorar su prax","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L3-03","linea":"Internacionalizaci\u00f3n del campus","estrategia":"Desarrollar en conjunto con la Vicerrector\u00eda Acad\u00e9mica y las unidades\nacad\u00e9micas programas de capacitaci\u00f3n y desarrollo de competencias globales para estudiantes y profesores, que incluyan habilidades\ninterculturales, comunicaci\u00f3n efectiva en entornos multiculturales y\nliderazgo global.","componente":"Internacionalizaci\u00f3n del curr\u00edculo","tipo":"Recurrente","accion":"Desarrollo de acciones de internacionalizaci\u00f3n curricular desde en las unidades acad\u00e9micas","responsable":"Raquel","corresponsables":"Brandon","aliados":"Vicerrector\u00eda acad\u00e9mica\nDecanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Semestral","metaOrig":"1 Reporte de acciones de internacionalizaci\u00f3n del curr\u00edculo por semestre.","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"reportes","resultadoEsperado":"Avance en la internacionalizaci\u00f3n del curr\u00edculo mediante la incorporaci\u00f3n de perspectivas globales y habilidades interculturales en los programas y actividades acad\u00e9micas.","politica":"PDI: Proyecto - Comptencias globales para el \u00e9xito acad\u00e9mico","prioridad":"Alta","hitos":[{"id":"L3-03-h1","texto":"Dise\u00f1o de estrategia pedag\u00f3gica para capacitar a los l\u00edderes sobre las diferencias entre las actividades que integran la","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L3-04","linea":"Internacionalizaci\u00f3n del campus","estrategia":"Desarrollar en conjunto con la Vicerrector\u00eda Acad\u00e9mica y las unidades\nacad\u00e9micas programas de capacitaci\u00f3n y desarrollo de competencias globales para estudiantes y profesores, que incluyan habilidades\ninterculturales, comunicaci\u00f3n efectiva en entornos multiculturales y\nliderazgo global.","componente":"Formaci\u00f3n complementaria en competencias globales","tipo":"Proyecto","accion":"Organizar ciclo de formaci\u00f3n  que permitan fortalecer las  habilidades interculturales y liderazgo global","responsable":"Raquel","corresponsables":"Brandon","aliados":"Vicerrector\u00eda acad\u00e9mica\nDecanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q2","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Anual","metaOrig":"1 agenda semestral de actividades que aportan al fortalecimiento de competencias globales implementadas.","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"agendas","resultadoEsperado":"Avance en la internacionalizaci\u00f3n del curr\u00edculo mediante la incorporaci\u00f3n de perspectivas globales y habilidades interculturales en los programas y actividades acad\u00e9micas.","politica":"PDI: Proyecto - Comptencias globales para el \u00e9xito acad\u00e9mico","prioridad":"Baja","hitos":[{"id":"L3-04-h1","texto":"Mapeo de actividades/eventos institucionales que le aportan a la formaci\u00f3n en habilidades interculturales y liderazgo gl","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L3-05","linea":"Internacionalizaci\u00f3n del campus","estrategia":"Evaluar peri\u00f3dicamente en conjunto con la Vicerrector\u00eda Acad\u00e9mica y\nlas unidades acad\u00e9micas el impacto de las acciones implementadas en\nla internacionalizaci\u00f3n del curr\u00edculo y el desarrollo de competencias\nglobales, mediante la recopilaci\u00f3n de datos y la retroalimentaci\u00f3n de\nestudiantes y profesores, con el fin de identificar \u00e1reas de mejora y\najustar las estrategias seg\u00fan sea necesario","componente":"Evaluaci\u00f3n de resultados","tipo":"Proyecto","accion":"Construir reporte de implementaci\u00f3n y resultados de las Semanas Internacionales","responsable":"Raquel","corresponsables":"Brandon","aliados":"Decanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q4","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Anual","metaOrig":"1 Reporte Anual de internacionalizaci\u00f3n del campus a trav\u00e9s de las Semanas Internacionales","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"reportes","resultadoEsperado":"Retroalimentaci\u00f3n sistem\u00e1tica que permite medir avances y orientar la mejora continua de las estrategias de internacionalizaci\u00f3n del campus.","politica":"PDI: Proyecto - Comptencias globales para el \u00e9xito acad\u00e9mico","prioridad":"Alta","hitos":[{"id":"L3-05-h1","texto":"Crear un informe semestral de Semana Internacional.","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L3-06","linea":"Internacionalizaci\u00f3n del campus","estrategia":"Evaluar peri\u00f3dicamente en conjunto con la Vicerrector\u00eda Acad\u00e9mica y\nlas unidades acad\u00e9micas el impacto de las acciones implementadas en\nla internacionalizaci\u00f3n del curr\u00edculo y el desarrollo de competencias\nglobales, mediante la recopilaci\u00f3n de datos y la retroalimentaci\u00f3n de\nestudiantes y profesores, con el fin de identificar \u00e1reas de mejora y\najustar las estrategias seg\u00fan sea necesario","componente":"Evaluaci\u00f3n de resultados","tipo":"Recurrente","accion":"Construir reporte de internacionalizaci\u00f3n curricular por Facultades","responsable":"Raquel","corresponsables":"Brandon","aliados":"Decanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q2","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Semestral","metaOrig":"1 Reporte semestral de internacionalizaci\u00f3n del curr\u00edculo construido.","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"reportes","resultadoEsperado":"Seguimiento articulado a los procesos de internacionalizaci\u00f3n del curr\u00edculo por facultad, promoviendo aprendizajes compartidos y buenas pr\u00e1cticas.","politica":"PDI: Proyecto - Comptencias globales para el \u00e9xito acad\u00e9mico","prioridad":"Alta","hitos":[{"id":"L3-06-h1","texto":"Crear un informe semestral de Semana Internacional.","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L3-07","linea":"Internacionalizaci\u00f3n del campus","estrategia":"Evaluar peri\u00f3dicamente en conjunto con la Vicerrector\u00eda Acad\u00e9mica y\nlas unidades acad\u00e9micas el impacto de las acciones implementadas en\nla internacionalizaci\u00f3n del curr\u00edculo y el desarrollo de competencias\nglobales, mediante la recopilaci\u00f3n de datos y la retroalimentaci\u00f3n de\nestudiantes y profesores, con el fin de identificar \u00e1reas de mejora y\najustar las estrategias seg\u00fan sea necesario","componente":"Evaluaci\u00f3n de resultados","tipo":"Proyecto","accion":"Dise\u00f1ar herramienta de evaluaci\u00f3n de resultados en competencias globales","responsable":"Raquel","corresponsables":"Brandon","aliados":"Vicerrector\u00eda acad\u00e9mica\nDecanos\nL\u00edderes de internacionalizaci\u00f3n\nDiginexa","q":"Q3","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Anual","metaOrig":"1 instrumento dise\u00f1ado de evaluaci\u00f3n de resultados en Competencias globales","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"instrumentos","resultadoEsperado":"Disponibilidad de una herramienta institucional para medir el desarrollo de competencias globales en estudiantes y docentes.","politica":"PDI: Proyecto - Comptencias globales para el \u00e9xito acad\u00e9mico","prioridad":"Media","hitos":[{"id":"L3-07-h1","texto":"Difundir a inicio del pr\u00f3ximo semestre la gu\u00eda de actividades de Internacionalizaci\u00f3n del Curr\u00edculo. 2. Incorporar en el","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L4-01","linea":"Gesti\u00f3n de la internacionalizaci\u00f3n","estrategia":"Crear con cada facultad y departamento para desarrollar planes de\ninternacionalizaci\u00f3n (hojas de ruta) adaptados a sus necesidades y\nobjetivos espec\u00edficos, considerando la identificaci\u00f3n de socios internacionales, la promoci\u00f3n de la movilidad acad\u00e9mica y estudiantil, y la\nintegraci\u00f3n de perspectivas globales en la ense\u00f1anza y la investigaci\u00f3n\ncon indicadores de gesti\u00f3n y de resultados","componente":"Planes de internacionalizaci\u00f3n por facultad","tipo":"Proyecto","accion":"Convocar y acompa\u00f1ar a las unidades acad\u00e9micas en la elaboraci\u00f3n de sus planes de internacionalizaci\u00f3n con hojas de ruta claras y medibles.","responsable":"Raquel","corresponsables":"Brandon","aliados":"Decanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-05-30","frecuencia":"Anual","metaOrig":"100% planes construidos sobre el total de unidades acad\u00e9micas convocadas","tipoMedicion":"cuantitativa","metaNum":100,"metaUnidad":"%","resultadoEsperado":"Consolidaci\u00f3n de una planeaci\u00f3n articulada que fortalece la coherencia institucional y facilita el seguimiento del avance en internacionalizaci\u00f3n por facultad.","politica":"Creaci\u00f3n y aprobaci\u00f3n de planes de internacionalizaci\u00f3n - Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Alta","hitos":[{"id":"L4-01-h1","texto":"Retomar con los l\u00edderes la construcci\u00f3n de los planes de Internacionalizaci\u00f3n.","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L4-02","linea":"Gesti\u00f3n de la internacionalizaci\u00f3n","estrategia":"Crear con cada facultad y departamento para desarrollar planes de\ninternacionalizaci\u00f3n (hojas de ruta) adaptados a sus necesidades y\nobjetivos espec\u00edficos, considerando la identificaci\u00f3n de socios internacionales, la promoci\u00f3n de la movilidad acad\u00e9mica y estudiantil, y la\nintegraci\u00f3n de perspectivas globales en la ense\u00f1anza y la investigaci\u00f3n\ncon indicadores de gesti\u00f3n y de resultados","componente":"Planes de internacionalizaci\u00f3n por facultad","tipo":"Recurrente","accion":"Desarrollar espacios de formaci\u00f3n y pedagog\u00eda sobre estrategias de internacionalizaci\u00f3n del campus y del curr\u00edculo dirigidas a l\u00edderes de internacionalizaci\u00f3n","responsable":"Raquel","corresponsables":"Brandon","aliados":"Decanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-02-10","frecuencia":"Semestral","metaOrig":"1 Agenda de formaci\u00f3n en internacionalizaci\u00f3n curricular dirigida a l\u00edderes de internacionalizaci\u00f3n y docentes interesados.","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"agendas","resultadoEsperado":"Fortalecimiento de las capacidades institucionales y acad\u00e9micas para implementar estrategias de internacionalizaci\u00f3n en los programas acad\u00e9micos.","politica":"N\u00famero de actividades de promoci\u00f3n de procesos de internacionalizaci\u00f3n - Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Alta","hitos":[{"id":"L4-02-h1","texto":"Convocar a una reuni\u00f3n despu\u00e9s de enviar la gu\u00eda de actividades de Internacionalizaci\u00f3n del Curr\u00edculo.","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L4-03","linea":"Gesti\u00f3n de la internacionalizaci\u00f3n","estrategia":"Crear con cada facultad y departamento para desarrollar planes de\ninternacionalizaci\u00f3n (hojas de ruta) adaptados a sus necesidades y\nobjetivos espec\u00edficos, considerando la identificaci\u00f3n de socios internacionales, la promoci\u00f3n de la movilidad acad\u00e9mica y estudiantil, y la\nintegraci\u00f3n de perspectivas globales en la ense\u00f1anza y la investigaci\u00f3n\ncon indicadores de gesti\u00f3n y de resultados","componente":"Planes de internacionalizaci\u00f3n por facultad","tipo":"Proyecto","accion":"Conformaci\u00f3n del Comit\u00e9 de Internacionalizaci\u00f3n","responsable":"Raquel","corresponsables":"Brandon","aliados":"Decanos\nL\u00edderes de internacionalizaci\u00f3n\nOficina de Desarrollo\nRector\u00eda\nComunicaciones\nVicerrector\u00edas","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Anual","metaOrig":"4 reuniones anuales del Comit\u00e9 de internacionalizaci\u00f3n gestionadas","tipoMedicion":"cuantitativa","metaNum":4,"metaUnidad":"reuniones","resultadoEsperado":"Consolidaci\u00f3n de un espacio permanente de gobernanza y toma de decisiones que acciona la pol\u00edtica de internacionalizaci\u00f3n de la Universidad.","politica":"N\u00famero de actividades de promoci\u00f3n de procesos de internacionalizaci\u00f3n - Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Alta","hitos":[{"id":"L4-03-h1","texto":"Informar a los l\u00edderes sobre las cuatros reuniones que se adelantar\u00e1n durante 2026. 2. Explicar el para qu\u00e9 de esos encu","fechaMeta":""}],"dependeDe":[],"notas":""},{"id":"L4-04","linea":"Gesti\u00f3n de la internacionalizaci\u00f3n","estrategia":"Desarrollar sistema de informaci\u00f3n para reporte y seguimiento de internacionalizaci\u00f3n","componente":"Sistema de informaci\u00f3n","tipo":"Proyecto","accion":"Formular proceso o sistema para consolidar indicadores, reportes y an\u00e1lisis de datos","responsable":"Brandon","corresponsables":"Juliana\nRaquel\nFabiana","aliados":"","q":"Q2","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Anual","metaOrig":"1 proceso consolidado de reporte y seguimiento de informaci\u00f3n de internacionalizaci\u00f3n","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"procesos","resultadoEsperado":"Disponibilidad de informaci\u00f3n sistematizada y actualizada que permite la toma de decisiones basada en evidencia sobre la gesti\u00f3n institucional de la internacionalizaci\u00f3n.","politica":"N\u00famero de actividades de promoci\u00f3n de procesos de internacionalizaci\u00f3n - Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Alta","hitos":[],"dependeDe":[],"notas":""},{"id":"L4-05","linea":"Gesti\u00f3n de la internacionalizaci\u00f3n","estrategia":"Desarrollar sistema de informaci\u00f3n para reporte y seguimiento de internacionalizaci\u00f3n","componente":"Sistema de informaci\u00f3n","tipo":"Recurrente","accion":"Formular proceso o sistema para consolidar indicadores, reportes y an\u00e1lisis de datos","responsable":"Brandon","corresponsables":"Juliana\nRaquel\nFabiana","aliados":"Decanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q1","fechaInicio":"2026-01-01","fechaFin":"2026-01-31","frecuencia":"Semestral","metaOrig":"1 gu\u00eda de reporte de internacionalizaci\u00f3n dirigida a las unidades acad\u00e9micas que recoja las acciones de cada una de las l\u00edneas estrat\u00e9gicas de la pol\u00edtica.","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"gu\u00edas","resultadoEsperado":"Homogeneizaci\u00f3n de los procesos de reporte y mejora del flujo de informaci\u00f3n entre las unidades acad\u00e9micas y el \u00e1rea de relaciones internacionales.","politica":"N\u00famero de actividades de promoci\u00f3n de procesos de internacionalizaci\u00f3n - Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Alta","hitos":[],"dependeDe":[],"notas":""},{"id":"L4-06","linea":"Gesti\u00f3n de la internacionalizaci\u00f3n","estrategia":"Evaluar impacto de las acciones de internacionalizaci\u00f3n en cada unidad acad\u00e9mica","componente":"Evaluaci\u00f3n de impacto institucional","tipo":"Proyecto","accion":"Aplicar encuesta e informe de impacto por facultad (basado en planes y actividades ejecutadas)","responsable":"Brandon","corresponsables":"Raquel","aliados":"Decanos\nL\u00edderes de internacionalizaci\u00f3n","q":"Q3","fechaInicio":"2026-01-01","fechaFin":"2026-12-31","frecuencia":"Anual","metaOrig":"1 \u00edndice de internacionalizaci\u00f3n por unidad acad\u00e9mica construido anualmente.","tipoMedicion":"cuantitativa","metaNum":1,"metaUnidad":"\u00edndices","resultadoEsperado":"Evaluaci\u00f3n integral del avance en internacionalizaci\u00f3n por facultad, que permite reconocer logros, identificar brechas y ajustar estrategias.","politica":"N\u00famero de actividades de promoci\u00f3n de procesos de internacionalizaci\u00f3n - Pol\u00edtica de internacionalizaci\u00f3n","prioridad":"Alta","hitos":[{"id":"L4-06-h1","texto":"De acuerdo con el desempe\u00f1o de los reportes de acciones de internacionalizaci\u00f3n, reconsiderar la exigencia de este \u00edndic","fechaMeta":""}],"dependeDe":[],"notas":""}];
+
+// ══════════════════════════════════════════
+//  CONSTANTS
+// ══════════════════════════════════════════
+const HOY   = new Date('2026-03-23');
+const AINI  = new Date('2026-01-01');
+const AFIN  = new Date('2026-12-31');
+const PERSONAS = ['Brandon','Juliana','Fabiana','Raquel'];
+const LINEAS = [
+  'Cooperación y posicionamiento internacional',
+  'Movilidad internacional',
+  'Internacionalización del campus',
+  'Gestión de la internacionalización',
+];
+const LC = {
+  'Cooperación y posicionamiento internacional':'#E8730A',
+  'Movilidad internacional':'#00786A',
+  'Internacionalización del campus':'#6FA81E',
+  'Gestión de la internacionalización':'#3A4120',
+};
+const PC = {Brandon:'#00786A',Juliana:'#E8730A',Fabiana:'#6FA81E',Raquel:'#3A4120'};
+const PASS = '123';
+const SESSION_KEY = 'ari2026_session';
+const SESSION_DAYS = 7;
+
+// ══════════════════════════════════════════
+//  SESSION
+// ══════════════════════════════════════════
+let currentUser = null;
+
+function getSession(){
+  try{
+    const s = JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+    if(!s) return null;
+    if(new Date(s.expiry)<new Date()){localStorage.removeItem(SESSION_KEY);return null;}
+    return s;
+  }catch{return null;}
+}
+function setSession(user){
+  const expiry = new Date();
+  expiry.setDate(expiry.getDate()+SESSION_DAYS);
+  localStorage.setItem(SESSION_KEY,JSON.stringify({user,expiry:expiry.toISOString()}));
+}
+function clearSession(){ localStorage.removeItem(SESSION_KEY); }
+
+// ══════════════════════════════════════════
+//  LOGIN UI
+// ══════════════════════════════════════════
+let selName = null;
+function selUser(name){
+  selName = name;
+  document.querySelectorAll('.ucard').forEach(c=>c.classList.remove('sel'));
+  document.getElementById('uc-'+name)?.classList.add('sel');
+  const pb = document.getElementById('pwdBox');
+  const lb = document.getElementById('pwdLbl');
+  pb.classList.add('on');
+  lb.textContent = `Contraseña para ${name}`;
+  document.getElementById('pwdIn').value='';
+  document.getElementById('lerr').classList.remove('on');
+  document.getElementById('lbtn').disabled=false;
+  setTimeout(()=>document.getElementById('pwdIn').focus(),50);
+}
+function doLogin(){
+  const pwd = document.getElementById('pwdIn').value;
+  if(pwd!==PASS){
+    document.getElementById('lerr').classList.add('on');
+    document.getElementById('pwdIn').value='';
+    document.getElementById('pwdIn').focus();
+    return;
+  }
+  document.getElementById('lerr').classList.remove('on');
+  setSession(selName);
+  currentUser = selName;
+  startApp();
+}
+function doLogout(){
+  clearSession(); currentUser=null;
+  document.getElementById('appWrap').style.display='none';
+  document.getElementById('loginWrap').style.display='flex';
+  document.querySelectorAll('.ucard').forEach(c=>c.classList.remove('sel'));
+  document.getElementById('pwdBox').classList.remove('on');
+  document.getElementById('lbtn').disabled=true;
+  if(rtChannel) rtChannel.unsubscribe();
+}
+
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+let S = {acc:[],hs:{},ch:{},prios:[],logros:[]};
+let charts = {};
+let rtChannel = null;
+
+// ══════════════════════════════════════════
+//  SUPABASE LOAD
+// ══════════════════════════════════════════
+async function loadFromDB(){
+  try{
+    const [accR,hsR,chR,priosR,logrosR] = await Promise.all([
+      db.from('acc_state').select('*'),
+      db.from('hito_state').select('*'),
+      db.from('hitos_custom').select('*'),
+      db.from('prioridades').select('*'),
+      db.from('logros').select('*'),
+    ]);
+    if(accR.error) throw accR.error;
+    mergeState(accR.data||[], hsR.data||[], chR.data||[], priosR.data||[], logrosR.data||[]);
+    setStatus(true);
+  }catch(e){
+    console.error('DB load error — usando datos base:', e);
+    setStatus(false);
+    // Always populate S.acc from AB so the dashboard works offline
+    S.acc = AB.map(b=>({...b,
+      estado:'Sin iniciar', valorActual:0,
+      resultadoObservado:'', nivelLogro:'sin_evidencia',
+      obs:'', qd:'', com:'', hist:[], ulAct:null,
+    }));
+    S.hs={}; S.ch={}; S.prios=[]; S.logros=[];
+  }
+}
+
+function mergeState(accData, hsData, chData, priosData, logrosData){
+  S.acc = AB.map(b=>{
+    const s = accData.find(x=>x.id===b.id)||{};
+    return{...b,
+      estado:      s.estado       || 'Sin iniciar',
+      valorActual: s.valor_actual || 0,
+      resultadoObservado: s.resultado_observado || '',
+      nivelLogro:  s.nivel_logro  || 'sin_evidencia',
+      obs:         s.obs          || '',
+      qd:          s.qd           || '',
+      q:           s.q            || b.q,
+      fechaInicio: s.fecha_inicio || b.fechaInicio,
+      fechaFin:    s.fecha_fin    || b.fechaFin,
+      hist:        s.hist         || [],
+      ulAct:       s.ul_act       || null,
+    };
+  });
+  S.hs = {};
+  hsData.forEach(h=>{ S.hs[h.hid]={st:h.st,fechaReal:h.fecha_real}; });
+  S.ch = {};
+  chData.forEach(h=>{
+    if(!S.ch[h.aid]) S.ch[h.aid]=[];
+    S.ch[h.aid].push({id:h.id,texto:h.texto,fechaMeta:h.fecha_meta||''});
+  });
+  S.prios = priosData.map(p=>({id:p.id,sw:p.sw,resp:p.resp,txt:p.txt,anc:p.anc,done:p.done||false}));
+  S.logros = logrosData.map(l=>({id:l.id,fecha:l.fecha,desc:l.descripcion,linea:l.linea,resp:l.resp,imp:l.impacto}));
+}
+
+function baseState(){ return{estado:'Sin iniciar',valorActual:0,resultadoObservado:'',nivelLogro:'sin_evidencia',obs:'',qd:'',hist:[],ulAct:null}; }
+
+// ══════════════════════════════════════════
+//  SUPABASE SAVE (individual upserts)
+// ══════════════════════════════════════════
+async function dbUpsertAcc(a){
+  try{
+    await db.from('acc_state').upsert({
+      id:a.id, estado:a.estado, valor_actual:a.valorActual,
+      resultado_observado:a.resultadoObservado, nivel_logro:a.nivelLogro,
+      obs:a.obs, qd:a.qd, q:a.q,
+      fecha_inicio:a.fechaInicio||null, fecha_fin:a.fechaFin||null,
+      hist:a.hist, ul_act:a.ulAct,
+      updated_by:currentUser, updated_at:new Date().toISOString()
+    });
+  }catch(e){console.error('upsert acc error:',e);}
+}
+async function dbUpsertHS(hid,st,fechaReal){
+  try{
+    await db.from('hito_state').upsert({
+      hid,st,fecha_real:fechaReal||null,
+      updated_by:currentUser,updated_at:new Date().toISOString()
+    });
+  }catch(e){console.error('upsert hito error:',e);}
+}
+async function dbInsertHC(hc, aid){
+  try{
+    await db.from('hitos_custom').insert({
+      id:hc.id,aid,texto:hc.texto,fecha_meta:hc.fechaMeta||null,
+      created_by:currentUser,created_at:new Date().toISOString()
+    });
+  }catch(e){console.error('insert hc error:',e);}
+}
+async function dbDeleteHC(hid){
+  try{ await db.from('hitos_custom').delete().eq('id',hid); }
+  catch(e){console.error('delete hc error:',e);}
+}
+async function dbUpsertPrio(p){
+  try{
+    await db.from('prioridades').upsert({
+      id:p.id,sw:p.sw,resp:p.resp,txt:p.txt,anc:p.anc||null,done:p.done||false,
+      created_by:currentUser,created_at:new Date().toISOString()
+    });
+  }catch(e){console.error('upsert prio error:',e);}
+}
+async function dbDeletePrio(id){
+  try{ await db.from('prioridades').delete().eq('id',id); }
+  catch(e){console.error('delete prio error:',e);}
+}
+async function dbInsertLogro(l){
+  try{
+    await db.from('logros').insert({
+      id:l.id,fecha:l.fecha,descripcion:l.desc,linea:l.linea,resp:l.resp,impacto:l.imp||null,
+      created_by:currentUser,created_at:new Date().toISOString()
+    });
+  }catch(e){console.error('insert logro error:',e);}
+}
+
+// ══════════════════════════════════════════
+//  REAL-TIME
+// ══════════════════════════════════════════
+function setupRealtime(){
+  rtChannel = db.channel('ari-plan-2026')
+    .on('postgres_changes',{event:'*',schema:'public',table:'acc_state'},(p)=>{
+      if(p.new && p.new.updated_by && p.new.updated_by!==currentUser){
+        const idx=S.acc.findIndex(a=>a.id===p.new.id);
+        if(idx>=0){
+          const b=AB.find(x=>x.id===p.new.id)||{};
+          S.acc[idx]={...b,
+            estado:p.new.estado,valorActual:p.new.valor_actual,
+            resultadoObservado:p.new.resultado_observado,nivelLogro:p.new.nivel_logro,
+            obs:p.new.obs,qd:p.new.qd,q:p.new.q||S.acc[idx].q,
+            fechaInicio:p.new.fecha_inicio||b.fechaInicio,fechaFin:p.new.fecha_fin||b.fechaFin,
+            hist:p.new.hist||[],ulAct:p.new.ul_act,
+          };
+          toast(`${p.new.updated_by} actualizó ${p.new.id}`);
+          renderAll();
+        }
+      }
+    })
+    .on('postgres_changes',{event:'*',schema:'public',table:'hito_state'},(p)=>{
+      if(p.new && p.new.updated_by!==currentUser){
+        S.hs[p.new.hid]={st:p.new.st,fechaReal:p.new.fecha_real};
+        renderAll();
+      }
+    })
+    .on('postgres_changes',{event:'*',schema:'public',table:'hitos_custom'},(p)=>{
+      if(p.new && p.new.created_by!==currentUser){
+        if(!S.ch[p.new.aid]) S.ch[p.new.aid]=[];
+        if(!S.ch[p.new.aid].find(h=>h.id===p.new.id))
+          S.ch[p.new.aid].push({id:p.new.id,texto:p.new.texto,fechaMeta:p.new.fecha_meta||''});
+        renderAll();
+      }
+      if(p.eventType==='DELETE'&&p.old){
+        const aid=Object.keys(S.ch).find(k=>S.ch[k].some(h=>h.id===p.old.id));
+        if(aid) S.ch[aid]=S.ch[aid].filter(h=>h.id!==p.old.id);
+        renderAll();
+      }
+    })
+    .on('postgres_changes',{event:'*',schema:'public',table:'prioridades'},(p)=>{
+      if(p.eventType==='DELETE'&&p.old){
+        S.prios=S.prios.filter(x=>x.id!==p.old.id);
+      } else if(p.new){
+        const idx=S.prios.findIndex(x=>x.id===p.new.id);
+        const np={id:p.new.id,sw:p.new.sw,resp:p.new.resp,txt:p.new.txt,anc:p.new.anc,done:p.new.done||false};
+        if(idx>=0) S.prios[idx]=np; else S.prios.push(np);
+      }
+      renderPrios(); PERSONAS.forEach(p=>renderPVBlock(p));
+    })
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'logros'},(p)=>{
+      if(p.new && p.new.created_by!==currentUser){
+        S.logros.push({id:p.new.id,fecha:p.new.fecha,desc:p.new.descripcion,linea:p.new.linea,resp:p.new.resp,imp:p.new.impacto});
+        renderEstrategico();
+      }
+    })
+    .subscribe((status)=>{
+      setStatus(status==='SUBSCRIBED');
+    });
+}
+
+// ══════════════════════════════════════════
+//  START APP
+// ══════════════════════════════════════════
+async function startApp(){
+  document.getElementById('loginWrap').style.display='none';
+  document.getElementById('appWrap').style.display='block';
+  document.getElementById('huser').textContent=currentUser;
+  setupNav();
+  // Show loading state
+  document.getElementById('loadingView').classList.add('on');
+  await loadFromDB();
+  archivePrios();
+  try{ setupRealtime(); }catch(e){ console.warn('Realtime no disponible:',e); }
+  document.getElementById('loadingView').classList.remove('on');
+  renderAll();
+  goTab('gral');
+}
+
+function setupNav(){
+  const pTab = document.getElementById('nt-personal');
+  pTab.textContent = currentUser;
+  pTab.style.display = 'block';
+}
+
+function setStatus(ok){
+  const el = document.getElementById('hstatus');
+  if(ok){ el.textContent='● En vivo'; el.className='hstatus ok'; }
+  else  { el.textContent='○ Sin conexión'; el.className='hstatus err'; }
+}
+
+// ══════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════
+const $=id=>document.getElementById(id);
+const fd=s=>s?new Date(s+'T12:00:00').toLocaleDateString('es-CO',{day:'2-digit',month:'short',year:'numeric'}):'';
+const fds=s=>s?new Date(s+'T12:00:00').toLocaleDateString('es-CO',{day:'2-digit',month:'short'}):'';
+
+function gH(aid){ return[...((S.acc.find(a=>a.id===aid)||{}).hitos||[]),...(S.ch[aid]||[])]; }
+function gHS(hid){ return S.hs[hid]||{st:'pendiente',fechaReal:null}; }
+function setHS(hid,st){ S.hs[hid]={...S.hs[hid]||{},st,fechaReal:st==='completado'?HOY.toISOString().split('T')[0]:null}; }
+function cntH(aid){ const all=gH(aid); return{total:all.length,done:all.filter(h=>gHS(h.id).st==='completado').length}; }
+
+function getAv(aid){
+  const a=S.acc.find(x=>x.id===aid); if(!a) return 0;
+  if(a.metaNum) return Math.min(100,Math.round((a.valorActual||0)/a.metaNum*100));
+  const{total,done}=cntH(aid);
+  return total?Math.round(done/total*100):0;
+}
+function pLabel(a){
+  if(a.metaNum) return`${a.valorActual||0} / ${a.metaNum} ${a.metaUnidad||''}`;
+  const{total,done}=cntH(a.id);
+  return total?`${done}/${total} hitos`:`${getAv(a.id)}%`;
+}
+function pfC(p){ return p>=70?'pf-g':p>=35?'pf-a':'pf-r'; }
+function pfHex(p){ return p>=70?'#15803D':p>=35?'#B45309':'#B91C1C'; }
+function sem(aid){
+  const a=S.acc.find(x=>x.id===aid); if(!a) return 'gray';
+  if(a.estado==='Completada') return 'g';
+  if(a.estado==='Bloqueada'||a.estado==='Atrasada') return 'r';
+  const fin=new Date(a.fechaFin+'T12:00:00'),ini=new Date(a.fechaInicio+'T12:00:00');
+  if(HOY>fin) return 'r';
+  if(HOY<ini) return 'gray';
+  const pt=Math.min(100,((HOY-ini)/(fin-ini))*100);
+  const av=getAv(aid);
+  return av>=pt-10?'g':av>=pt-25?'a':'r';
+}
+function beCls(e){return{'Sin iniciar':'e-sin','En curso':'e-cur','Completada':'e-com','Atrasada':'e-atr','Bloqueada':'e-blo'}[e]||'e-sin';}
+function bpCls(p){return{'Crítica':'p-crit','Alta':'p-alta','Media':'p-med','Baja':'p-baja'}[p]||'p-med';}
+function semana(){
+  const d=new Date(HOY); d.setHours(0,0,0,0);
+  d.setDate(d.getDate()+3-(d.getDay()+6)%7);
+  const w1=new Date(d.getFullYear(),0,4);
+  const wn=1+Math.round(((d-w1)/86400000-3+(w1.getDay()+6)%7)/7);
+  return`${d.getFullYear()}-W${String(wn).padStart(2,'0')}`;
+}
+function vel(){
+  const pA=Math.min(100,((HOY-AINI)/(AFIN-AINI))*100);
+  const act=S.acc.filter(a=>new Date(a.fechaInicio+'T12:00:00')<=HOY);
+  const pP=act.length?Math.round(act.reduce((s,a)=>s+getAv(a.id),0)/act.length):0;
+  return{pA:Math.round(pA),pP,v:pA>0?Math.min(200,Math.round(pP/pA*100)):100};
+}
+function makeChart(id,type,data,opts={}){
+  const el=$(id); if(!el) return;
+  if(charts[id]) charts[id].destroy();
+  charts[id]=new Chart(el,{type,data,options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:opts.legend??false},...(opts.plugins||{})},...opts}});
+}
+function toast(msg){
+  const el=$('toast'); el.textContent=msg; el.classList.add('on');
+  setTimeout(()=>el.classList.remove('on'),3200);
+}
+
+// ══════════════════════════════════════════
+//  RENDER ALL
+// ══════════════════════════════════════════
+function renderAll(){
+  updSgGral(); renderGral(); renderPrios();
+  renderPVBlock(currentUser);
+  renderMetricas(); renderEstrategico();
+  renderHits(); renderDeps();
+  updUpd();
+}
+
+// ══════════════════════════════════════════
+//  STAT CARDS
+// ══════════════════════════════════════════
+function updSgGral(){
+  const tot=S.acc.length,comp=S.acc.filter(a=>a.estado==='Completada').length;
+  const cur=S.acc.filter(a=>a.estado==='En curso').length;
+  const si=S.acc.filter(a=>a.estado==='Sin iniciar').length;
+  const ven=S.acc.filter(a=>new Date(a.fechaFin+'T12:00:00')<HOY&&a.estado!=='Completada').length;
+  const avg=Math.round(S.acc.reduce((s,a)=>s+getAv(a.id),0)/tot);
+  const{v}=vel();
+  $('sgGral').innerHTML=`
+    <div class="sc c-ro"><div class="slbl">Total</div><div class="sval">${tot}</div></div>
+    <div class="sc c-g"><div class="slbl">Completadas</div><div class="sval" style="color:var(--green)">${comp}</div></div>
+    <div class="sc c-eu"><div class="slbl">En curso</div><div class="sval" style="color:var(--eu)">${cur}</div></div>
+    <div class="sc"><div class="slbl">Sin iniciar</div><div class="sval" style="color:var(--mu)">${si}</div></div>
+    <div class="sc ${ven?'c-am':''}"><div class="slbl">Vencidas</div><div class="sval" style="color:${ven?'var(--amber)':'var(--mu)'}">${ven}</div></div>
+    <div class="sc c-he"><div class="slbl">Avance</div><div class="sval" style="color:var(--he)">${avg}%</div></div>
+    <div class="sc ${v>=80?'c-g':v>=50?'c-am':'c-ro'}"><div class="slbl">Velocidad</div>
+      <div class="sval" style="color:${v>=80?'var(--green)':v>=50?'var(--amber)':'var(--red)'}">${v}%</div></div>`;
+}
+
+// ══════════════════════════════════════════
+//  TABLE ROWS
+// ══════════════════════════════════════════
+function tableRows(acciones){
+  if(!acciones.length) return`<tr><td colspan="9"><div class="empty">Sin acciones con los filtros seleccionados</div></td></tr>`;
+  const byL={};
+  acciones.forEach(a=>{if(!byL[a.linea])byL[a.linea]=[];byL[a.linea].push(a);});
+  let h='';
+  Object.entries(byL).forEach(([ln,acs])=>{
+    h+=`<tr><td colspan="9" class="ldiv" style="color:${LC[ln]||'var(--ro)'}">${ln}</td></tr>`;
+    acs.forEach(a=>{
+      const av=getAv(a.id),pl=pLabel(a),s=sem(a.id);
+      const venc=new Date(a.fechaFin+'T12:00:00')<HOY&&a.estado!=='Completada';
+      const{total,done}=cntH(a.id);
+      const dots=total?gH(a.id).slice(0,6).map(h2=>
+        `<span class="hp${gHS(h2.id).st==='completado'?' ok':''}"></span>`).join('')
+        +(total>6?`<span class="hc">+${total-6}</span>`:'')+`<span class="hc">${done}/${total}</span>`
+        :'<span class="hc" style="color:var(--bo)">—</span>';
+      h+=`<tr>
+        <td class="ctr"><span class="dot d-${s}"></span></td>
+        <td style="max-width:260px">
+          <div style="font-weight:600;font-size:12px;line-height:1.3">${a.accion}</div>
+          <div style="font-size:11px;color:var(--mu)">${a.componente}</div>
+          <div class="ameta">${(a.metaOrig||'').substring(0,60)}${(a.metaOrig||'').length>60?'…':''}</div>
+          <div class="aid">${a.id}</div>
+        </td>
+        <td class="ctr" style="font-weight:600;font-size:12px">${a.responsable}</td>
+        <td class="ctr" style="font-weight:700;font-size:12px;color:var(--ro)">${a.q}</td>
+        <td style="min-width:140px">
+          <div class="prow" style="margin-bottom:3px">
+            <div class="pbar" style="flex:1"><div class="pfill ${pfC(av)}" style="width:${av}%"></div></div>
+            <span class="pct">${av}%</span>
+          </div>
+          <div style="font-size:11px;color:var(--mu)">${pl}</div>
+          ${venc?`<div style="font-size:10px;color:var(--red)">Venció ${fd(a.fechaFin)}</div>`:''}
+        </td>
+        <td class="ctr"><div style="display:flex;gap:3px;align-items:center">${dots}</div></td>
+        <td class="ctr"><span class="badge ${beCls(a.estado)}">${a.estado}</span></td>
+        <td class="ctr"><span class="badge ${bpCls(a.prioridad)}">${a.prioridad}</span></td>
+        <td class="ctr"><button class="btn bs sm" onclick="openEdit('${a.id}')">Actualizar</button></td>
+      </tr>`;
+    });
+  });
+  return h;
+}
+
+function renderGral(){
+  const fL=$('gL').value,fR=$('gR').value,fQ=$('gQ').value,
+        fE=$('gE').value,fP=$('gP').value,fS=$('gS').value.toLowerCase();
+  const fil=S.acc.filter(a=>{
+    if(fL&&a.linea!==fL) return false;
+    if(fR&&a.responsable!==fR) return false;
+    if(fQ&&a.q!==fQ) return false;
+    if(fE&&a.estado!==fE) return false;
+    if(fP&&a.prioridad!==fP) return false;
+    if(fS&&!a.accion.toLowerCase().includes(fS)&&!a.id.toLowerCase().includes(fS)) return false;
+    return true;
+  });
+  $('ginfo').textContent=`${fil.length} de ${S.acc.length}`;
+  $('tbody-gral').innerHTML=tableRows(fil);
+}
+function clearF(){ ['gL','gR','gQ','gE','gP'].forEach(id=>$(id).value=''); $('gS').value=''; renderGral(); }
+
+// ══════════════════════════════════════════
+//  VISTA PERSONAL
+// ══════════════════════════════════════════
+function renderPVBlock(P){
+  if(!P) return;
+  const acs=S.acc.filter(a=>a.responsable===P);
+  const comp=acs.filter(a=>a.estado==='Completada').length;
+  const avg=acs.length?Math.round(acs.reduce((s,a)=>s+getAv(a.id),0)/acs.length):0;
+  const ven=acs.filter(a=>new Date(a.fechaFin+'T12:00:00')<HOY&&a.estado!=='Completada').length;
+  const sw=semana();
+  const ps=S.prios.filter(p=>p.sw===sw&&p.resp===P);
+  const clsMap={Brandon:'pb',Juliana:'pj',Fabiana:'pf',Raquel:'pr'};
+  const cls=clsMap[P]||'pb';
+  const pvEl=$('pvCont'); if(!pvEl) return;
+  pvEl.innerHTML=`
+  <div class="pcard ${cls}">
+    <div class="pname" style="color:${PC[P]||'var(--ro)'}">${P}</div>
+    <div class="pstats">
+      <div class="pstat"><strong>${acs.length}</strong> acciones</div>
+      <div class="pstat"><strong>${comp}</strong> completadas</div>
+      <div class="pstat"><strong>${avg}%</strong> avance promedio</div>
+      ${ven?`<div class="pstat"><strong style="color:var(--red)">${ven}</strong> vencidas</div>`:''}
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">
+      <div style="font-size:13px;font-weight:700;color:var(--ro)">Prioridades de la semana</div>
+      <button class="btn bp sm" onclick="openPM('${P}')">+ Agregar</button>
+    </div>
+    ${prioCont(ps,false)}
+  </div>
+  <div class="tw">
+    <table><thead><tr>
+      <th style="width:10px"></th><th>Acción</th>
+      <th>Q</th><th>Meta / Progreso</th><th>Hitos</th>
+      <th>Estado</th><th>Prioridad</th><th style="width:70px"></th>
+    </tr></thead><tbody>${tableRows(acs)}</tbody></table>
+  </div>`;
+}
+
+// ══════════════════════════════════════════
+//  PRIORIDADES
+// ══════════════════════════════════════════
+function prioCont(ps,showResp){
+  if(!ps.length) return'<p style="color:var(--mu);font-size:12px;padding:6px">Sin prioridades esta semana.</p>';
+  const done=ps.filter(p=>p.done),pend=ps.filter(p=>!p.done);
+  return`<div class="plist">${[...pend,...done].map(p=>`
+    <div class="pitem${p.done?' donep':''}">
+      <input type="checkbox" class="pchk" ${p.done?'checked':''}
+        onchange="togPrio('${p.id}',this.checked)">
+      ${showResp?`<span class="presp" style="color:${PC[p.resp]||'var(--tx)'}">${p.resp}</span>`:''}
+      <span class="ptxt">${p.txt}</span>
+      ${p.anc?`<span class="panc">${p.anc}</span>`:''}
+      <span class="pdel" onclick="delPrio('${p.id}')">&#xD7;</span>
+    </div>`).join('')}</div>
+  ${done.length?`<div style="font-size:11px;color:var(--mu);text-align:right;margin-top:5px;cursor:pointer"
+    onclick="clearDone()">${done.length} completada${done.length>1?'s':''} — limpiar ✓</div>`:''}`;
+}
+
+async function togPrio(id,checked){
+  const p=S.prios.find(x=>x.id===id); if(!p) return;
+  p.done=checked;
+  await dbUpsertPrio(p);
+  renderPrios(); renderPVBlock(currentUser);
+}
+async function delPrio(id){
+  S.prios=S.prios.filter(p=>p.id!==id);
+  await dbDeletePrio(id);
+  renderPrios(); renderPVBlock(currentUser);
+}
+async function clearDone(){
+  const sw=semana();
+  const toDelete=S.prios.filter(p=>p.sw===sw&&p.done);
+  S.prios=S.prios.filter(p=>!(p.sw===sw&&p.done));
+  await Promise.all(toDelete.map(p=>dbDeletePrio(p.id)));
+  renderPrios(); renderPVBlock(currentUser);
+}
+function archivePrios(){
+  // Remove completed prioridades from previous weeks (not current week)
+  const sw=semana();
+  S.prios=S.prios.filter(p=>p.sw===sw||!p.done);
+}
+function renderPrios(){
+  const sw=semana(),wn=sw.split('-W')[1];
+  const lbl=$('wklbl');
+  if(lbl) lbl.textContent=`Semana ${wn} · ${HOY.toLocaleDateString('es-CO',{month:'long',year:'numeric'})}`;
+  const ps=S.prios.filter(p=>p.sw===sw);
+  const el=$('prioCont-gral'); if(!el) return;
+  el.innerHTML=prioCont(ps,true);
+}
+function openPM(resp){
+  if(resp) $('pmR').value=resp;
+  $('pmFl').value=''; filtPA(); $('pmT').value='';
+  $('prioM').classList.add('on');
+}
+function filtPA(){
+  const ln=$('pmFl').value,r=$('pmR').value;
+  const sel=$('pmA');
+  const acs=S.acc.filter(a=>a.estado!=='Completada'&&(!ln||a.linea===ln)&&(!r||a.responsable===r));
+  sel.innerHTML='<option value="">— Sin vincular —</option>'+
+    acs.map(a=>`<option value="${a.id}">[${a.q}] ${a.id} — ${a.accion.substring(0,52)}…</option>`).join('');
+}
+async function savePrio(){
+  const t=$('pmT').value.trim(); if(!t) return;
+  const p={id:'P'+Date.now(),sw:semana(),resp:$('pmR').value,txt:t,anc:$('pmA').value||null,done:false};
+  S.prios.push(p);
+  await dbUpsertPrio(p);
+  cm('prioM'); renderPrios(); renderPVBlock(currentUser);
+}
+
+// ══════════════════════════════════════════
+//  HITOS PRÓXIMOS
+// ══════════════════════════════════════════
+function renderHits(){
+  const fR=$('hFR')?.value||'';
+  const dias=parseInt($('hFD')?.value||'30');
+  const lim=new Date(HOY); lim.setDate(lim.getDate()+dias);
+  const res=[];
+  S.acc.forEach(a=>{
+    if(a.estado==='Completada') return;
+    if(fR&&a.responsable!==fR) return;
+    gH(a.id).forEach(h=>{
+      if(!h.fechaMeta||gHS(h.id).st==='completado') return;
+      const f=new Date(h.fechaMeta+'T12:00:00');
+      if(f>=HOY&&f<=lim){
+        const dif=Math.ceil((f-HOY)/86400000);
+        res.push({aid:a.id,txt:h.texto,f,dif,resp:a.responsable});
+      }
+    });
+  });
+  res.sort((a,b)=>a.f-b.f);
+  const c=$('hitCont'); if(!c) return;
+  if(!res.length){c.innerHTML=`<p class="empty" style="padding:10px">Sin hitos en los próximos ${dias} días</p>`;return;}
+  c.innerHTML=res.map(h=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:6px 0;
+      border-bottom:1px solid var(--bo);cursor:pointer" onclick="openEdit('${h.aid}')">
+      <div style="font-size:18px;font-weight:700;min-width:38px;text-align:center;
+        color:${h.dif<=7?'var(--red)':h.dif<=15?'var(--amber)':'var(--eu)'}">D-${h.dif}</div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600">${h.txt}</div>
+        <div style="font-size:11px;color:var(--mu)">${h.aid} · ${h.resp} · ${fds(h.f.toISOString().split('T')[0])}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+//  DEPENDENCIAS
+// ══════════════════════════════════════════
+function renderDeps(){
+  const deps=[];
+  S.acc.forEach(a=>(a.dependeDe||[]).forEach(did=>{
+    const dep=S.acc.find(x=>x.id===did);
+    if(dep&&dep.estado!=='Completada') deps.push({ac:a,dep});
+  }));
+  const cn=$('depCnt'); if(cn) cn.textContent=`(${deps.length})`;
+  const c=$('depCont'); if(!c) return;
+  c.innerHTML=deps.length?deps.map(d=>`
+    <div style="padding:6px 0;border-bottom:1px solid var(--bo);font-size:12px">
+      <div style="font-weight:700;color:var(--amber)">${d.ac.id} espera a ${d.dep.id}</div>
+      <div style="color:var(--mu)">${d.dep.accion.substring(0,60)}… · ${d.dep.estado}</div>
+    </div>`).join(''):'<p style="font-size:12px;color:var(--mu)">Sin dependencias pendientes.</p>';
+}
+
+// ══════════════════════════════════════════
+//  MÉTRICAS
+// ══════════════════════════════════════════
+function renderMetricas(){
+  const tot=S.acc.length,comp=S.acc.filter(a=>a.estado==='Completada').length;
+  const cur=S.acc.filter(a=>a.estado==='En curso').length;
+  const si=S.acc.filter(a=>a.estado==='Sin iniciar').length;
+  const ven=S.acc.filter(a=>new Date(a.fechaFin+'T12:00:00')<HOY&&a.estado!=='Completada').length;
+  const avg=Math.round(S.acc.reduce((s,a)=>s+getAv(a.id),0)/tot);
+  const{pA,pP,v}=vel();
+  const totalHD=Object.values(S.hs).filter(h=>h.st==='completado').length;
+
+  $('sgMet').innerHTML=`
+    <div class="sc c-ro"><div class="slbl">Total</div><div class="sval">${tot}</div></div>
+    <div class="sc c-g"><div class="slbl">Completadas</div><div class="sval" style="color:var(--green)">${comp}</div></div>
+    <div class="sc c-eu"><div class="slbl">En curso</div><div class="sval" style="color:var(--eu)">${cur}</div></div>
+    <div class="sc"><div class="slbl">Sin iniciar</div><div class="sval" style="color:var(--mu)">${si}</div></div>
+    <div class="sc ${ven?'c-am':''}"><div class="slbl">Vencidas</div><div class="sval" style="color:${ven?'var(--amber)':'var(--mu)'}">${ven}</div></div>
+    <div class="sc c-he"><div class="slbl">Avance</div><div class="sval" style="color:var(--he)">${avg}%</div></div>
+    <div class="sc ${v>=80?'c-g':v>=50?'c-am':'c-ro'}"><div class="slbl">Velocidad</div>
+      <div class="sval" style="color:${v>=80?'var(--green)':v>=50?'var(--amber)':'var(--red)'}">${v}%</div></div>
+    <div class="sc c-mu"><div class="slbl">Hitos hecho</div><div class="sval">${totalHD}</div></div>`;
+
+  const lavg=LINEAS.map(ln=>{const ac=S.acc.filter(a=>a.linea===ln);return ac.length?Math.round(ac.reduce((s,a)=>s+getAv(a.id),0)/ac.length):0;});
+  makeChart('chLinea','bar',{labels:['Cooperación','Movilidad','Campus','Gestión'],datasets:[{label:'Avance %',data:lavg,backgroundColor:LINEAS.map(l=>LC[l]+'99'),borderColor:LINEAS.map(l=>LC[l]),borderWidth:2,borderRadius:5}]},{indexAxis:'y',scales:{x:{max:100,ticks:{callback:v=>v+'%'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw}%`}}}});
+
+  const estados=['Sin iniciar','En curso','Completada','Atrasada','Bloqueada'];
+  makeChart('chEstado','doughnut',{labels:estados,datasets:[{data:estados.map(e=>S.acc.filter(a=>a.estado===e).length),backgroundColor:['#D1D5DB','#BFDBFE','#BBF7D0','#FECACA','#DDD6FE'],borderColor:['#9CA3AF','#3B82F6','#10B981','#EF4444','#8B5CF6'],borderWidth:2}]},{plugins:{legend:{display:true,position:'right',labels:{font:{size:11},boxWidth:12}}}});
+
+  const ravg=PERSONAS.map(p=>{const ac=S.acc.filter(a=>a.responsable===p);return ac.length?Math.round(ac.reduce((s,a)=>s+getAv(a.id),0)/ac.length):0;});
+  const rComp=PERSONAS.map(p=>S.acc.filter(a=>a.responsable===p&&a.estado==='Completada').length);
+  makeChart('chResp','bar',{labels:PERSONAS,datasets:[{label:'Avance %',data:ravg,backgroundColor:PERSONAS.map(p=>PC[p]+'99'),borderColor:PERSONAS.map(p=>PC[p]),borderWidth:2,borderRadius:5,yAxisID:'y'},{label:'Completadas',data:rComp,type:'line',borderColor:'#111827',backgroundColor:'#11182733',borderWidth:2,pointRadius:5,yAxisID:'y2'}]},{scales:{y:{max:100,ticks:{callback:v=>v+'%'}},y2:{position:'right',grid:{display:false},min:0}},plugins:{legend:{display:true,labels:{font:{size:11},boxWidth:12}}}});
+
+  const qs=['Q1','Q2','Q3','Q4'];
+  makeChart('chTrim','bar',{labels:qs,datasets:['Completada','En curso','Sin iniciar','Atrasada'].map((e,i)=>({label:e,data:qs.map(q=>S.acc.filter(a=>a.q===q&&a.estado===e).length),backgroundColor:['#BBF7D0','#BFDBFE','#D1D5DB','#FECACA'][i],borderRadius:3}))},{scales:{x:{stacked:true},y:{stacked:true}},plugins:{legend:{display:true,labels:{font:{size:11},boxWidth:12}}}});
+
+  makeChart('chVel','doughnut',{labels:['Avance real','No logrado aún','Año restante'],datasets:[{data:[pP,Math.max(0,pA-pP),100-pA],backgroundColor:[pfHex(v),'#E5E7EB','#F3F4F6'],borderWidth:0,circumference:180,rotation:270}]},{plugins:{legend:{display:false}}});
+  $('velMsg').textContent=`${pP}% avance · ${pA}% año · Velocidad ${v}% ${v>=80?'✓':v>=50?'⚠':'✗'}`;
+
+  const prios=['Crítica','Alta','Media','Baja'];
+  makeChart('chPrio','bar',{labels:prios,datasets:[{label:'Acciones',data:prios.map(p=>S.acc.filter(a=>a.prioridad===p).length),backgroundColor:['#B91C1C99','#E8730A99','#B4530999','#15803D99'],borderColor:['#B91C1C','#E8730A','#B45309','#15803D'],borderWidth:2,borderRadius:5}]},{indexAxis:'y',plugins:{legend:{display:false}}});
+
+  makeChart('chComp','bar',{labels:['Coop','Movil','Campus','Gestión'],datasets:[{label:'Total',data:LINEAS.map(l=>S.acc.filter(a=>a.linea===l).length),backgroundColor:'#E5E7EB',borderRadius:5},{label:'Completadas',data:LINEAS.map(l=>S.acc.filter(a=>a.linea===l&&a.estado==='Completada').length),backgroundColor:LINEAS.map(l=>LC[l]+'bb'),borderColor:LINEAS.map(l=>LC[l]),borderWidth:2,borderRadius:5}]},{plugins:{legend:{display:true,labels:{font:{size:11},boxWidth:12}}}});
+
+  // Radar
+  const h14=new Date(HOY);h14.setDate(h14.getDate()-14);
+  function radarD(ln){
+    const ac=S.acc.filter(a=>a.linea===ln); if(!ac.length) return[0,0,0,0,0];
+    const avP=Math.round(ac.reduce((s,a)=>s+getAv(a.id),0)/ac.length);
+    const pC=Math.round(ac.filter(a=>a.estado==='Completada').length/ac.length*100);
+    const pA2=Math.round(ac.filter(a=>['Alta','Crítica'].includes(a.prioridad)).length/ac.length*100);
+    const allH=ac.flatMap(a=>gH(a.id));
+    const pH=allH.length?Math.round(allH.filter(h=>gHS(h.id).st==='completado').length/allH.length*100):0;
+    const pAc=Math.round(ac.filter(a=>a.ulAct&&new Date(a.ulAct)>=h14).length/ac.length*100);
+    return[avP,pC,pA2,pH,pAc];
+  }
+  makeChart('chRadar','radar',{labels:['Avance','Completadas','Alta prio','Hitos','Actualizadas'],datasets:LINEAS.map((ln,i)=>({label:['Coop','Movil','Campus','Gestión'][i],data:radarD(ln),backgroundColor:LC[ln]+'33',borderColor:LC[ln],borderWidth:2,pointRadius:3}))},{scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:9}}}},plugins:{legend:{display:true,position:'bottom',labels:{font:{size:11},boxWidth:12}}}});
+
+  // Logro
+  const nlL=['Sin evidencia','En progreso','Parcial','Logrado','Superado'];
+  const nlK=['sin_evidencia','en_progreso','parcial','logrado','superado'];
+  makeChart('chLogro','doughnut',{labels:nlL,datasets:[{data:nlK.map(k=>S.acc.filter(a=>(a.nivelLogro||'sin_evidencia')===k).length),backgroundColor:['#D1D5DB','#BFDBFE','#FEF3C7','#BBF7D0','#A7F3D0'],borderColor:['#9CA3AF','#3B82F6','#D97706','#10B981','#059669'],borderWidth:2}]},{plugins:{legend:{display:true,position:'right',labels:{font:{size:11},boxWidth:12}}}});
+
+  // Scatter
+  makeChart('chScatter','bubble',{datasets:LINEAS.map(ln=>({label:['Coop','Movil','Campus','Gestión'][LINEAS.indexOf(ln)],data:S.acc.filter(a=>a.linea===ln).map(a=>({x:Math.ceil((new Date(a.fechaFin+'T12:00:00')-HOY)/86400000),y:getAv(a.id),r:a.prioridad==='Alta'?8:a.prioridad==='Media'?6:4,label:`${a.id}`})),backgroundColor:LC[ln]+'99',borderColor:LC[ln]}))},{scales:{x:{title:{display:true,text:'Días al vencimiento',font:{size:11}}},y:{min:0,max:100,ticks:{callback:v=>v+'%'}}},plugins:{legend:{display:true,position:'bottom',labels:{font:{size:11},boxWidth:12}},tooltip:{callbacks:{label:d=>`${d.raw.label} D:${d.raw.x} ${d.raw.y}%`}}}});
+
+  // Hitos
+  const hiD=PERSONAS.map(p=>{const ac=S.acc.filter(a=>a.responsable===p),all=ac.flatMap(a=>gH(a.id)),done2=all.filter(h=>gHS(h.id).st==='completado').length;return{done:done2,pend:all.length-done2};});
+  makeChart('chHitos','bar',{labels:PERSONAS,datasets:[{label:'Completados',data:hiD.map(d=>d.done),backgroundColor:PERSONAS.map(p=>PC[p]+'cc'),borderRadius:5},{label:'Pendientes',data:hiD.map(d=>d.pend),backgroundColor:'#E5E7EB',borderRadius:5}]},{scales:{x:{stacked:true},y:{stacked:true}},plugins:{legend:{display:true,labels:{font:{size:11},boxWidth:12}}}});
+
+  // Heatmap
+  function hCol(p){if(p===null)return'#F9FAFB';const g=Math.round(p*2.55),r=Math.round((100-p)*2.55);return`rgb(${r},${Math.min(g+80,200)},${Math.round(g*.6)})`;}
+  const lS=['Coop','Movil','Campus','Gestión'];
+  let htm=`<table style="width:100%;border-collapse:collapse;font-size:12px">
+    <tr><th style="text-align:left;padding:5px 8px;font-size:10px;color:var(--mu)">Persona</th>
+    ${lS.map(l=>`<th style="text-align:center;padding:5px 6px;font-size:10px;color:var(--mu)">${l}</th>`).join('')}
+    <th style="text-align:center;padding:5px 6px;font-size:10px;color:var(--mu)">Global</th></tr>`;
+  PERSONAS.forEach(p=>{
+    const cells=LINEAS.map(ln=>{const ac=S.acc.filter(a=>a.responsable===p&&a.linea===ln);return ac.length?Math.round(ac.reduce((s,a)=>s+getAv(a.id),0)/ac.length):null;});
+    const all=S.acc.filter(a=>a.responsable===p);
+    const glob=all.length?Math.round(all.reduce((s,a)=>s+getAv(a.id),0)/all.length):0;
+    htm+=`<tr><td style="padding:7px 8px;font-weight:700">${p}</td>
+      ${cells.map(v=>v===null?`<td style="padding:7px 6px;text-align:center;color:var(--lt)">—</td>`
+        :`<td style="padding:7px 6px;text-align:center;border-radius:5px;background:${hCol(v)};color:${v>55?'#fff':'#111'};font-weight:700">${v}%</td>`).join('')}
+      <td style="padding:7px 6px;text-align:center;font-weight:700;background:${hCol(glob)};color:${glob>55?'#fff':'#111'};border-radius:5px">${glob}%</td></tr>`;
+  });
+  $('chHeatmap').innerHTML=htm+'</table>';
+
+  // Riesgo
+  const h14b=new Date(HOY);h14b.setDate(h14b.getDate()-14);
+  const rD=PERSONAS.map(p=>({
+    v:S.acc.filter(a=>a.responsable===p&&new Date(a.fechaFin+'T12:00:00')<HOY&&a.estado!=='Completada').length,
+    sa:S.acc.filter(a=>{if(a.responsable!==p||a.estado==='Completada'||a.estado==='Sin iniciar')return false;const ul=a.ulAct?new Date(a.ulAct):null;return!ul||ul<h14b;}).length,
+    bl:S.acc.filter(a=>a.responsable===p&&a.estado==='Bloqueada').length,
+  }));
+  makeChart('chRiesgo','bar',{labels:PERSONAS,datasets:[{label:'Vencidas',data:rD.map(d=>d.v),backgroundColor:'#FCA5A5',borderColor:'#EF4444',borderWidth:2,borderRadius:5},{label:'Sin actualizar',data:rD.map(d=>d.sa),backgroundColor:'#FCD34D',borderColor:'#D97706',borderWidth:2,borderRadius:5},{label:'Bloqueadas',data:rD.map(d=>d.bl),backgroundColor:'#DDD6FE',borderColor:'#7C3AED',borderWidth:2,borderRadius:5}]},{plugins:{legend:{display:true,labels:{font:{size:11},boxWidth:12}}}});
+
+  // Carga
+  const qss=['Q1','Q2','Q3','Q4'];
+  let ct=`<tr><th style="text-align:left">Persona</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Total</th></tr>`;
+  PERSONAS.forEach(p=>{
+    const qv=qss.map(q=>S.acc.filter(a=>a.responsable===p&&a.q===q&&a.estado!=='Completada').length);
+    const t=qv.reduce((s,n)=>s+n,0);
+    ct+=`<tr><td style="font-weight:700;padding:5px 8px">${p}</td>
+      ${qv.map(n=>{const cl=n===0?'cn':n<=2?'c1':n<=4?'c2':n<=6?'c3':'c4';return`<td class="${cl}">${n||'—'}</td>`;}).join('')}
+      <td style="font-weight:700;text-align:center">${t}</td></tr>`;
+  });
+  $('cargaTbl').innerHTML=ct;
+
+  const sa=S.acc.filter(a=>{if(a.estado==='Completada'||a.estado==='Sin iniciar')return false;const ul=a.ulAct?new Date(a.ulAct):null;return!ul||ul<h14;});
+  $('sinAct').innerHTML=sa.length?sa.map(a=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--bo);font-size:12px"><span style="font-weight:700;color:var(--eu);min-width:48px">${a.id}</span><span style="flex:1;color:var(--mu)">${a.accion.substring(0,55)}…</span><span style="color:var(--amber)">${a.responsable}</span><span style="color:var(--red)">${a.ulAct?fd(a.ulAct):'Nunca'}</span><button class="btn bs sm" onclick="openEdit('${a.id}')">Actualizar</button></div>`).join(''):'<p style="color:var(--mu);font-size:13px">Todas actualizadas.</p>';
+}
+
+// ══════════════════════════════════════════
+//  ESTRATÉGICO
+// ══════════════════════════════════════════
+function renderEstrategico(){
+  const tot=S.acc.length,comp=S.acc.filter(a=>a.estado==='Completada').length;
+  const avg=Math.round(S.acc.reduce((s,a)=>s+getAv(a.id),0)/tot);
+  const ven=S.acc.filter(a=>new Date(a.fechaFin+'T12:00:00')<HOY&&a.estado!=='Completada').length;
+  const{pA,pP,v}=vel();
+  $('dirRow').innerHTML=[['Avance',avg+'%'],['Completadas',`${comp}/${tot}`],['Vencidas',ven],['Logros',S.logros.length],['Velocidad',v+'%']].map(([l,vv])=>`<div class="dirst"><div class="v">${vv}</div><div class="l">${l}</div></div>`).join('');
+
+  const lavg2=LINEAS.map(ln=>{const ac=S.acc.filter(a=>a.linea===ln);return ac.length?Math.round(ac.reduce((s,a)=>s+getAv(a.id),0)/ac.length):0;});
+  makeChart('chLineaDir','bar',{labels:['Coop','Movil','Campus','Gestión'],datasets:[{data:lavg2,backgroundColor:LINEAS.map(l=>LC[l]+'99'),borderColor:LINEAS.map(l=>LC[l]),borderWidth:2,borderRadius:5}]},{scales:{y:{max:100,ticks:{callback:v=>v+'%'}}},plugins:{legend:{display:false}}});
+  makeChart('chVelDir','doughnut',{labels:['Avance','Gap','Restante'],datasets:[{data:[pP,Math.max(0,pA-pP),100-pA],backgroundColor:[pfHex(v),'#E5E7EB','#F3F4F6'],borderWidth:0,circumference:180,rotation:270}]},{plugins:{legend:{display:false}}});
+  $('velMsgDir').textContent=`${pP}% avance · ${pA}% año · Velocidad ${v}%`;
+
+  const lineCls={'Cooperación y posicionamiento internacional':'rl1','Movilidad internacional':'rl2','Internacionalización del campus':'rl3','Gestión de la internacionalización':'rl4'};
+  $('estLineas').innerHTML=LINEAS.map(ln=>{
+    const acs=S.acc.filter(a=>a.linea===ln);
+    const lavg3=acs.length?Math.round(acs.reduce((s,a)=>s+getAv(a.id),0)/acs.length):0;
+    return`<div style="margin-bottom:18px">
+      <div style="font-size:14px;font-weight:700;color:${LC[ln]};border-bottom:2px solid ${LC[ln]};
+        padding-bottom:5px;margin-bottom:10px;display:flex;justify-content:space-between">
+        <span>${ln}</span><span style="font-size:12px;font-weight:400;color:var(--mu)">${lavg3}% avance</span>
+      </div>
+      ${acs.map(a=>{
+        const av=getAv(a.id);
+        return`<div class="rcard ${lineCls[ln]}">
+          <div style="display:flex;gap:10px">
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:13px;margin-bottom:1px">${a.accion}</div>
+              <div style="font-size:11px;color:var(--mu);margin-bottom:3px">${a.resultadoEsperado}</div>
+              <div style="font-size:11px;color:var(--lt);font-style:italic;margin-bottom:3px">Política: ${a.politica}</div>
+              <div style="font-size:11px;color:var(--mu);margin-bottom:4px">Meta: <strong>${a.metaOrig}</strong></div>
+              <div class="prow">
+                <div class="pbar" style="flex:1;height:4px"><div class="pfill ${pfC(av)}" style="width:${av}%"></div></div>
+                <span style="font-size:12px;font-weight:700;margin-left:5px">${pLabel(a)}</span>
+              </div>
+              ${a.resultadoObservado?`<div style="margin-top:4px;font-size:12px;color:var(--ro);font-style:italic;border-top:1px solid var(--bo);padding-top:4px">"${a.resultadoObservado}"</div>`:''}
+            </div>
+            <div style="text-align:center;flex-shrink:0">
+              <div style="font-size:18px;font-weight:700;color:${pfHex(av)}">${av}%</div>
+              <div class="aid">${a.responsable}</div>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+
+  const lc2=$('logroCont');
+  lc2.innerHTML=!S.logros.length?'<div class="empty">Sin logros registrados aún.</div>'
+    :S.logros.slice().reverse().map(l=>`
+    <div class="litem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+        <div style="font-weight:700;font-size:13px">${l.desc}</div>
+        <span class="badge p-med">${l.resp}</span>
+      </div>
+      ${l.imp?`<div style="font-size:12px;color:var(--ro);font-style:italic;margin-top:2px">"${l.imp}"</div>`:''}
+      <div style="font-size:11px;color:var(--mu);margin-top:3px">${l.linea} · ${fd(l.fecha)}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════
+//  MODAL EDITAR ACCIÓN
+// ══════════════════════════════════════════
+let eid=null;
+function openEdit(aid){
+  const a=S.acc.find(x=>x.id===aid); if(!a) return;
+  eid=aid;
+  $('emTit').textContent=a.accion.substring(0,68)+(a.accion.length>68?'…':'');
+  $('emSub').textContent=`${a.id} · ${a.responsable} · ${a.q} · ${a.linea}`;
+  $('emCtx').innerHTML=`
+    <div class="dlbl">Resultado esperado</div>
+    <div class="dval" style="margin-bottom:5px">${a.resultadoEsperado||'—'}</div>
+    <div class="dlbl">Meta</div>
+    <div class="dval" style="font-weight:700;color:var(--eu);margin-bottom:4px">${a.metaOrig||'—'}</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:4px">
+      <div><span class="dlbl" style="display:inline">Período: </span><span class="dval" style="display:inline">${a.q}</span></div>
+      <div><span class="dlbl" style="display:inline">Inicio: </span><span class="dval" style="display:inline">${fd(a.fechaInicio)}</span></div>
+      <div><span class="dlbl" style="display:inline">Límite: </span><span class="dval" style="display:inline;color:${new Date(a.fechaFin+'T12:00:00')<HOY&&a.estado!=='Completada'?'var(--red)':'inherit'}">${fd(a.fechaFin)}</span></div>
+    </div>
+    <div class="dlbl">Estrategia</div>
+    <div class="dval" style="font-size:12px;margin-bottom:3px">${a.estrategia||'—'}</div>
+    <div class="dlbl">Política</div>
+    <div class="dval" style="font-size:12px">${a.politica||'—'}</div>`;
+
+  const pg=$('emProg'),av=getAv(aid);
+  if(a.metaNum){
+    pg.innerHTML=`<div class="phero">
+      <div class="plbl">Progreso hacia la meta</div>
+      <div style="font-size:12px;color:var(--mu);margin-bottom:7px">${a.metaOrig}</div>
+      <div class="phrow">
+        <input class="phin" type="number" id="emVal" min="0" max="${a.metaNum*2}"
+          value="${a.valorActual||0}" oninput="updPct()">
+        <span class="phof">de ${a.metaNum} ${a.metaUnidad||''}</span>
+        <span class="phpct" id="emPct" style="color:${pfHex(av)}">${av}%</span>
+      </div>
+      <div class="pbar" style="margin-top:9px;height:6px">
+        <div class="pfill ${pfC(av)}" id="emPbar" style="width:${av}%"></div>
+      </div>
+    </div>`;
+  } else {
+    const{total,done}=cntH(aid);
+    pg.innerHTML=`<div class="phero" style="border-color:var(--mu)">
+      <div class="plbl" style="color:var(--mu)">Progreso por hitos</div>
+      <div style="font-size:12px;color:var(--mu);margin-bottom:5px">${a.metaOrig}</div>
+      <div style="font-size:20px;font-weight:700;color:${pfHex(av)}">${done} / ${total||0} hitos completados</div>
+      <div class="pbar" style="margin-top:7px;height:5px"><div class="pfill ${pfC(av)}" style="width:${av}%"></div></div>
+    </div>`;
+  }
+  $('emRO').value=a.resultadoObservado||'';
+  $('emEst').value=a.estado;
+  $('emNL').value=a.nivelLogro||'sin_evidencia';
+  $('emQ').value=a.q||'Q1';
+  $('emFI').value=a.fechaInicio||'';
+  $('emFF').value=a.fechaFin||'';
+  $('emObs').value=a.obs||'';
+  $('emQD').value=a.qd||'';
+  $('emCom').value='';
+  $('hTxt').value=''; $('hFecha').value='';
+  renderMH(aid);
+  const hist=a.hist||[];
+  $('emHist').innerHTML=hist.length?hist.slice().reverse().map(h=>`<div class="hist"><strong>${h.f}</strong> — ${h.e}${h.va!==undefined?` · ${h.va} ${a.metaUnidad||''}`:''} ${h.ro?`· "${h.ro.substring(0,45)}"`:h.n?`· "${h.n.substring(0,45)}"`:''}</div>`).join(''):'<p style="font-size:12px;color:var(--mu)">Sin historial aún.</p>';
+  $('editM').classList.add('on');
+}
+
+function updPct(){
+  const a=S.acc.find(x=>x.id===eid); if(!a||!a.metaNum) return;
+  const v=parseInt($('emVal').value)||0;
+  const pct=Math.min(100,Math.round(v/a.metaNum*100));
+  const col=pfHex(pct);
+  $('emPct').textContent=pct+'%'; $('emPct').style.color=col;
+  $('emPbar').style.width=pct+'%'; $('emPbar').className='pfill '+pfC(pct);
+}
+
+function renderMH(aid){
+  const all=gH(aid),{total,done}=cntH(aid);
+  const cn=$('emHcnt'); if(cn) cn.textContent=total?`(${done}/${total})` :'(0)';
+  const c=$('emHlist'); if(!c) return;
+  if(!all.length){c.innerHTML='<p style="font-size:12px;color:var(--mu);padding:4px 0">Sin hitos. Agrega uno arriba.</p>';return;}
+  c.innerHTML=all.map(h=>{
+    const hs=gHS(h.id),done2=hs.st==='completado',isC=h.id.includes('-c-');
+    return`<div class="hitem">
+      <input type="checkbox" class="hchk" ${done2?'checked':''}
+        onchange="togH('${h.id}',this.checked,'${aid}')">
+      <div style="flex:1">
+        <div class="htxt${done2?' dk':''}">${h.texto}</div>
+        ${h.fechaMeta||hs.fechaReal?`<div class="hdate">${h.fechaMeta?'Meta: '+fds(h.fechaMeta):''}${hs.fechaReal?' · Hecho: '+fds(hs.fechaReal):''}</div>`:''}
+      </div>
+      ${isC?`<span class="hdel" onclick="delH('${h.id}','${aid}')">&#xD7;</span>`:''}
+    </div>`;
+  }).join('');
+}
+
+async function togH(hid,checked,aid){
+  setHS(hid,checked?'completado':'pendiente');
+  await dbUpsertHS(hid, checked?'completado':'pendiente', S.hs[hid]?.fechaReal||null);
+  renderMH(aid);
+}
+async function addH(){
+  const txt=$('hTxt').value.trim(); if(!txt) return;
+  const f=$('hFecha').value;
+  const hc={id:`${eid}-c-${Date.now()}`,texto:txt,fechaMeta:f||''};
+  if(!S.ch[eid]) S.ch[eid]=[];
+  S.ch[eid].push(hc);
+  await dbInsertHC(hc,eid);
+  $('hTxt').value=''; $('hFecha').value='';
+  renderMH(eid);
+}
+async function delH(hid,aid){
+  if(!S.ch[aid]) return;
+  S.ch[aid]=S.ch[aid].filter(h=>h.id!==hid);
+  delete S.hs[hid];
+  await dbDeleteHC(hid);
+  renderMH(aid);
+}
+
+async function saveEdit(){
+  const a=S.acc.find(x=>x.id===eid); if(!a) return;
+  const btn=$('emSaveBtn'); btn.disabled=true; btn.textContent='Guardando...';
+  const ne=$('emEst').value,nro=$('emRO').value,nnl=$('emNL').value,nc=$('emCom').value;
+  let nv=a.valorActual;
+  if(a.metaNum) nv=parseInt($('emVal').value)||0;
+  if(ne!==a.estado||nv!==a.valorActual||nro!==a.resultadoObservado||nc){
+    if(!a.hist) a.hist=[];
+    a.hist.push({f:HOY.toLocaleDateString('es-CO'),e:ne,va:a.metaNum?nv:undefined,ro:nro||undefined,n:nc||undefined});
+  }
+  a.estado=ne; a.valorActual=nv; a.resultadoObservado=nro;
+  a.nivelLogro=nnl; a.obs=$('emObs').value; a.qd=$('emQD').value; a.com=nc;
+  a.q=$('emQ').value;
+  a.fechaInicio=$('emFI').value||a.fechaInicio;
+  a.fechaFin=$('emFF').value||a.fechaFin;
+  a.ulAct=new Date().toISOString();
+  await dbUpsertAcc(a);
+  btn.disabled=false; btn.textContent='Guardar';
+  cm('editM'); renderAll();
+  toast(`${a.id} actualizado`);
+}
+
+// ══════════════════════════════════════════
+//  LOGROS
+// ══════════════════════════════════════════
+function openLM(){ $('lgD').value=''; $('lgI').value=''; $('logroM').classList.add('on'); }
+async function saveLogro(){
+  const d=$('lgD').value.trim(); if(!d) return;
+  const l={id:'LG'+Date.now(),fecha:HOY.toISOString().split('T')[0],desc:d,linea:$('lgL').value,resp:$('lgR').value,imp:$('lgI').value.trim()};
+  S.logros.push(l);
+  await dbInsertLogro(l);
+  cm('logroM'); renderEstrategico();
+}
+
+// ══════════════════════════════════════════
+//  NAV + MODALS
+// ══════════════════════════════════════════
+function goTab(t){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(n=>n.classList.remove('on'));
+  $('view-'+t)?.classList.add('on');
+  $('nt-'+t)?.classList.add('on');
+  if(t==='gral'){ renderGral(); renderPrios(); }
+  if(t==='personal') renderPVBlock(currentUser);
+  if(t==='metricas'||t==='estrategico') setTimeout(()=>{if(t==='metricas')renderMetricas();else renderEstrategico();},50);
+}
+function cm(id){ $(id).classList.remove('on'); }
+document.querySelectorAll('.movl').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on');}));
+
+function updUpd(){ /* status shown in header via hstatus */ }
+
+// ══════════════════════════════════════════
+//  EXPORT
+// ══════════════════════════════════════════
+function doExport(){
+  const tot=S.acc.length,comp=S.acc.filter(a=>a.estado==='Completada').length;
+  const avg=Math.round(S.acc.reduce((s,a)=>s+getAv(a.id),0)/tot);
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Síntesis ARI 2026</title>
+  <style>body{font-family:Arial,sans-serif;max-width:900px;margin:36px auto;padding:0 20px}
+  h1{color:#3A4120;border-bottom:3px solid #00786A;padding-bottom:8px}
+  h2{color:#00786A;margin-top:24px;font-size:15px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+  .kk{background:#F0F2F1;border-radius:8px;padding:10px 18px;min-width:100px;text-align:center}
+  .kk .v{font-size:24px;font-weight:700}.kk .l{font-size:11px;color:#6B7280}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+  th{background:#3A4120;color:#fff;padding:7px 10px;text-align:left}
+  td{padding:7px 10px;border-bottom:1px solid #E5E7EB}</style></head><body>
+  <h1>Síntesis Ejecutiva — Plan de Acción 2026</h1>
+  <p style="color:#6B7280;font-size:12px">ARI · UEB · ${new Date().toLocaleDateString('es-CO')}</p>
+  <div class="row">
+    <div class="kk"><div class="v">${tot}</div><div class="l">Acciones</div></div>
+    <div class="kk"><div class="v" style="color:#15803D">${comp}</div><div class="l">Completadas</div></div>
+    <div class="kk"><div class="v" style="color:#E8730A">${avg}%</div><div class="l">Avance</div></div>
+    <div class="kk"><div class="v">${S.logros.length}</div><div class="l">Logros</div></div>
+  </div>
+  ${LINEAS.map(ln=>{const acs=S.acc.filter(a=>a.linea===ln&&a.estado!=='Sin iniciar');if(!acs.length)return'';
+    return`<h2>${ln}</h2><table><tr><th>Acción</th><th>Resp.</th><th>Meta</th><th>Avance</th><th>Resultado observado</th></tr>
+    ${acs.map(a=>`<tr><td>${a.accion}</td><td>${a.responsable}</td><td>${a.metaOrig}</td><td>${pLabel(a)}</td><td style="font-style:italic">${a.resultadoObservado||'—'}</td></tr>`).join('')}</table>`;}).join('')}
+  ${S.logros.length?`<h2>Logros adicionales</h2><ul>${S.logros.map(l=>`<li><strong>${l.desc}</strong>${l.imp?' — '+l.imp:''} <em>(${l.resp})</em></li>`).join('')}</ul>`:''}
+  </body></html>`);
+  w.document.close(); setTimeout(()=>w.print(),400);
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+(function init(){
+  const session = getSession();
+  if(session){
+    currentUser = session.user;
+    document.getElementById('loginWrap').style.display='none';
+    startApp();
+  }
+  // else: login screen stays visible
+})();
+</script>
+</body>
+</html>
